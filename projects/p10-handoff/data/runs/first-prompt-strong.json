@@ -1,0 +1,1335 @@
+{
+ "name": "first-prompt-strong",
+ "scorers": [
+  "exact",
+  "in_set"
+ ],
+ "repeats": 1,
+ "summary": {
+  "cases": 57,
+  "repeats": 1,
+  "mean_exact": 0.807,
+  "mean_in_set": 0.8421,
+  "mean_agreement": 1.0,
+  "cost_usd": 0.0,
+  "input_tokens": 33323,
+  "output_tokens": 72851,
+  "latency_ms_p50": 15604.4,
+  "latency_ms_p95": 44140.1,
+  "models": {
+   "qwen3:4b": 53
+  }
+ },
+ "cases": [
+  {
+   "id": "t10004",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 616,
+   "output_tokens": 1514,
+   "latency_ms": 15415.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "login"
+   ]
+  },
+  {
+   "id": "t10665",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 650,
+   "output_tokens": 1342,
+   "latency_ms": 43431.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "login"
+   ]
+  },
+  {
+   "id": "t11213",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 649,
+   "output_tokens": 1074,
+   "latency_ms": 35962.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "login"
+   ]
+  },
+  {
+   "id": "t11887",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 621,
+   "output_tokens": 1499,
+   "latency_ms": 19669.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "login"
+   ]
+  },
+  {
+   "id": "t10001",
+   "expected": "sso",
+   "outputs": [
+    "sso"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 623,
+   "output_tokens": 1068,
+   "latency_ms": 15604.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "sso"
+   ]
+  },
+  {
+   "id": "t10537",
+   "expected": "sso",
+   "outputs": [
+    "sso"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 637,
+   "output_tokens": 1116,
+   "latency_ms": 13374.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "sso"
+   ]
+  },
+  {
+   "id": "t11151",
+   "expected": "sso",
+   "outputs": [
+    "sso"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 651,
+   "output_tokens": 1629,
+   "latency_ms": 16790.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "sso"
+   ]
+  },
+  {
+   "id": "t11823",
+   "expected": "sso",
+   "outputs": [
+    "sso"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 652,
+   "output_tokens": 1781,
+   "latency_ms": 20482.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "sso"
+   ]
+  },
+  {
+   "id": "t10022",
+   "expected": "billing",
+   "outputs": [
+    "billing"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 631,
+   "output_tokens": 1482,
+   "latency_ms": 12372.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10568",
+   "expected": "billing",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 625,
+   "output_tokens": 1416,
+   "latency_ms": 11650.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "billing"
+   ]
+  },
+  {
+   "id": "t11143",
+   "expected": "billing",
+   "outputs": [
+    "billing"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 628,
+   "output_tokens": 1009,
+   "latency_ms": 15837.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "billing"
+   ]
+  },
+  {
+   "id": "t11857",
+   "expected": "billing",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 621,
+   "output_tokens": 990,
+   "latency_ms": 13231.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10008",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 618,
+   "output_tokens": 1513,
+   "latency_ms": 49977.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "refund"
+   ]
+  },
+  {
+   "id": "t10589",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 621,
+   "output_tokens": 853,
+   "latency_ms": 11686.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "refund"
+   ]
+  },
+  {
+   "id": "t11203",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 625,
+   "output_tokens": 787,
+   "latency_ms": 9770.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "refund"
+   ]
+  },
+  {
+   "id": "t11879",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 619,
+   "output_tokens": 2126,
+   "latency_ms": 20642.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "refund"
+   ]
+  },
+  {
+   "id": "t10024",
+   "expected": "integration",
+   "outputs": [
+    "integration"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 611,
+   "output_tokens": 1042,
+   "latency_ms": 13036.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "integration"
+   ]
+  },
+  {
+   "id": "t10714",
+   "expected": "integration",
+   "outputs": [
+    "integration"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 633,
+   "output_tokens": 1143,
+   "latency_ms": 13610.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "integration"
+   ]
+  },
+  {
+   "id": "t11284",
+   "expected": "integration",
+   "outputs": [
+    "integration"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 634,
+   "output_tokens": 815,
+   "latency_ms": 9737.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "integration"
+   ]
+  },
+  {
+   "id": "t11777",
+   "expected": "integration",
+   "outputs": [
+    "integration"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 638,
+   "output_tokens": 1081,
+   "latency_ms": 18873.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "integration"
+   ]
+  },
+  {
+   "id": "t10003",
+   "expected": "bug",
+   "outputs": [
+    "bug"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 616,
+   "output_tokens": 984,
+   "latency_ms": 28445.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "bug"
+   ]
+  },
+  {
+   "id": "t10575",
+   "expected": "bug",
+   "outputs": [
+    "bug"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 633,
+   "output_tokens": 1421,
+   "latency_ms": 18862.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "bug"
+   ]
+  },
+  {
+   "id": "t11275",
+   "expected": "bug",
+   "outputs": [
+    "bug"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 617,
+   "output_tokens": 880,
+   "latency_ms": 17563.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "bug"
+   ]
+  },
+  {
+   "id": "t11905",
+   "expected": "bug",
+   "outputs": [
+    "bug"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 648,
+   "output_tokens": 1189,
+   "latency_ms": 13802.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "bug"
+   ]
+  },
+  {
+   "id": "t10010",
+   "expected": "data",
+   "outputs": [
+    "data"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 616,
+   "output_tokens": 800,
+   "latency_ms": 9493.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "data"
+   ]
+  },
+  {
+   "id": "t10620",
+   "expected": "data",
+   "outputs": [
+    "data"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 615,
+   "output_tokens": 587,
+   "latency_ms": 17335.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "data"
+   ]
+  },
+  {
+   "id": "t11252",
+   "expected": "data",
+   "outputs": [
+    "data"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 629,
+   "output_tokens": 636,
+   "latency_ms": 8649.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "data"
+   ]
+  },
+  {
+   "id": "t11938",
+   "expected": "data",
+   "outputs": [
+    "data"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 643,
+   "output_tokens": 852,
+   "latency_ms": 9959.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "data"
+   ]
+  },
+  {
+   "id": "t10002",
+   "expected": "howto",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 633,
+   "output_tokens": 725,
+   "latency_ms": 11542.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "howto"
+   ]
+  },
+  {
+   "id": "t10725",
+   "expected": "howto",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 640,
+   "output_tokens": 625,
+   "latency_ms": 9682.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "howto"
+   ]
+  },
+  {
+   "id": "t11373",
+   "expected": "howto",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 639,
+   "output_tokens": 649,
+   "latency_ms": 13275.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "howto"
+   ]
+  },
+  {
+   "id": "t11977",
+   "expected": "howto",
+   "outputs": [
+    "howto"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 621,
+   "output_tokens": 1208,
+   "latency_ms": 16186.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "howto"
+   ]
+  },
+  {
+   "id": "t10116",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 620,
+   "output_tokens": 754,
+   "latency_ms": 15981.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "login"
+   ]
+  },
+  {
+   "id": "t11516",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 620,
+   "output_tokens": 754,
+   "latency_ms": 15981.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "login"
+   ]
+  },
+  {
+   "id": "t10081",
+   "expected": "billing",
+   "outputs": [
+    "other"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 630,
+   "output_tokens": 3814,
+   "latency_ms": 43318.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10892",
+   "expected": "billing",
+   "outputs": [
+    "other"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 624,
+   "output_tokens": 4161,
+   "latency_ms": 52230.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10078",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 638,
+   "output_tokens": 1149,
+   "latency_ms": 24242.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "refund"
+   ]
+  },
+  {
+   "id": "t11170",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 644,
+   "output_tokens": 4783,
+   "latency_ms": 49726.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "refund"
+   ]
+  },
+  {
+   "id": "t10013",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 628,
+   "output_tokens": 708,
+   "latency_ms": 16558.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "de",
+    "login"
+   ]
+  },
+  {
+   "id": "t11427",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 628,
+   "output_tokens": 708,
+   "latency_ms": 16558.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "de",
+    "login"
+   ]
+  },
+  {
+   "id": "t10017",
+   "expected": "billing",
+   "outputs": [
+    "error: CassetteMiss"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0.0,
+   "models": {},
+   "tags": [
+    "de",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10006",
+   "expected": "refund",
+   "outputs": [
+    "error: CassetteMiss"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0.0,
+   "models": {},
+   "tags": [
+    "de",
+    "refund"
+   ]
+  },
+  {
+   "id": "t10054",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 631,
+   "output_tokens": 870,
+   "latency_ms": 13858.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "fr",
+    "login"
+   ]
+  },
+  {
+   "id": "t10062",
+   "expected": "billing",
+   "outputs": [
+    "billing"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 633,
+   "output_tokens": 871,
+   "latency_ms": 18695.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "fr",
+    "billing"
+   ]
+  },
+  {
+   "id": "t11044",
+   "expected": "billing",
+   "outputs": [
+    "billing"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 633,
+   "output_tokens": 742,
+   "latency_ms": 7950.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "fr",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10018",
+   "expected": "refund",
+   "outputs": [
+    "other"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 643,
+   "output_tokens": 4083,
+   "latency_ms": 41092.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "fr",
+    "refund"
+   ]
+  },
+  {
+   "id": "t10322",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 622,
+   "output_tokens": 574,
+   "latency_ms": 18434.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "pt",
+    "login"
+   ]
+  },
+  {
+   "id": "t10061",
+   "expected": "billing",
+   "outputs": [
+    "error: CassetteMiss"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0.0,
+   "models": {},
+   "tags": [
+    "pt",
+    "billing"
+   ]
+  },
+  {
+   "id": "t10098",
+   "expected": "refund",
+   "outputs": [
+    "other"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 647,
+   "output_tokens": 3723,
+   "latency_ms": 36165.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "pt",
+    "refund"
+   ]
+  },
+  {
+   "id": "t11501",
+   "expected": "refund",
+   "outputs": [
+    "other"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 641,
+   "output_tokens": 4528,
+   "latency_ms": 44140.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "pt",
+    "refund"
+   ]
+  },
+  {
+   "id": "t90001",
+   "expected": "login",
+   "outputs": [
+    "login"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 617,
+   "output_tokens": 884,
+   "latency_ms": 13430.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "it",
+    "login",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90002",
+   "expected": "refund",
+   "outputs": [
+    "refund"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 614,
+   "output_tokens": 656,
+   "latency_ms": 10228.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "refund",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90003",
+   "expected": "sso",
+   "outputs": [
+    "sso"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 611,
+   "output_tokens": 740,
+   "latency_ms": 20858.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "sso",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90004",
+   "expected": "billing",
+   "outputs": [
+    "billing"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 624,
+   "output_tokens": 1119,
+   "latency_ms": 17452.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "en",
+    "billing",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90005",
+   "expected": "data",
+   "outputs": [
+    "data"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 612,
+   "output_tokens": 609,
+   "latency_ms": 10379.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "es",
+    "data",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90006",
+   "expected": "howto",
+   "outputs": [
+    "error: CassetteMiss"
+   ],
+   "scores": {
+    "exact": 0.0,
+    "in_set": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0.0,
+   "models": {},
+   "tags": [
+    "de",
+    "howto",
+    "hard"
+   ]
+  },
+  {
+   "id": "t90007",
+   "expected": "bug",
+   "outputs": [
+    "bug"
+   ],
+   "scores": {
+    "exact": 1.0,
+    "in_set": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 610,
+   "output_tokens": 785,
+   "latency_ms": 14948.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "fr",
+    "bug",
+    "hard"
+   ]
+  }
+ ]
+}

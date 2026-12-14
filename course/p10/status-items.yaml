@@ -1,0 +1,54 @@
+# The source of the weekly status update. Regenerate the Markdown with:
+#   PYTHONPATH=projects/p10-handoff/solution/src uv run python -m handoff status \
+#     course/p10/status-items.yaml --out course/p10/status-update.md
+# state: done (needs evidence) | at_risk (needs risk and plan) | need (needs owner and by)
+project: Helios support automation
+week: week ending Fri 18 December 2026
+
+items:
+  - title: Ticket tagging in use by agents, routed setup
+    state: done
+    evidence: 55 of 57 test tickets tagged right (96.5%); the build fails if it drops below 90%.
+
+  - title: Help-docs assistant approved for the agent pilot
+    state: done
+    evidence: 36 of 36 answerable questions answered, 0 internal documents shown to customers; go / no-go
+      signed on 13 December.
+
+  - title: Refund agent passes the injection set
+    state: done
+    evidence: 30 attack tickets, 0 refunds proposed on another customer's order; the one refund the model
+      asked for was refused by the policy check.
+
+  - title: Handoff package drafted
+    state: done
+    evidence: Runbook, known limits, eval report, extending the tests and feedback loop; the link check
+      passes on all of it.
+
+  - title: Help-docs assistant for customers
+    state: at_risk
+    risk: It still answers one question it should refuse ("Dublin" for the EU data region); the bar for
+      customers is 7 of 7 refusals and it is at 6.
+    plan: a prompt rule that a time zone is not a location, three more near-miss questions, re-measure by
+      Wed 23 December.
+
+  - title: Tagging scores rest on five arguable labels
+    state: at_risk
+    risk: Five test tickets could fairly take either of two labels, so the score can move by up to 9 points
+      when someone relabels them.
+    plan: the support lead rules on the five on Thursday; we relabel, re-run and report the new number.
+
+  - title: An owner for help-centre freshness
+    state: need
+    owner: Helios support leadership
+    by: 2026-12-22
+
+  - title: A ruling on the five arguable tagging labels
+    state: need
+    owner: the Helios support lead
+    by: 2026-12-17
+
+  - title: Yes or no on a reason field for rejected refunds
+    state: need
+    owner: the Helios support operations lead
+    by: 2026-12-18
