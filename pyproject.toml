@@ -5,7 +5,7 @@ description = "From SDET to Forward Deployed Engineer: the course code"
 requires-python = ">=3.12,<3.13"
 
 [tool.uv.workspace]
-members = ["helios"]
+members = ["helios", "testkit"]
 
 [dependency-groups]
 dev = [
