@@ -89,6 +89,18 @@ integrations, troubleshooting. Seeded problems for Part 6: a pricing table in a 
 two articles that disagree on the refund window (14 vs 30 days; the newer one is right), one article older
 than a policy change, and questions in the eval set that the corpus cannot answer.
 
+## Code quality bar (owner's rule)
+
+- Clean, concise, idiomatic, obviously correct code: small functions, clear names, type hints, no dead code, no
+  over-engineering, no "slop". Everything compiles (ruff + mypy clean) and runs; every lesson's code is green.
+- Each project teaches by example the fundamentals a strong engineer uses, where they fit naturally:
+  **DSA** (hash maps, sets, sorting vs heaps, two pointers, graphs, Big-O), **low-level design** (single
+  responsibility, interfaces via `typing.Protocol`, strategy, repository, dependency injection, dataclasses,
+  immutability) and **system design** (pagination, idempotency, retries with backoff and jitter, rate limiting,
+  at-least-once delivery, caching, queues, source of truth, observability).
+- Every project README has a **"Concepts in this project"** section: each concept in two to four plain sentences,
+  pointing at the exact line of code that shows it, with its Big-O where relevant. Docstrings explain why, not what.
+
 ## Conventions
 
 - Python 3.12, FastAPI, SQLAlchemy 2, Pydantic 2, httpx, pytest. Type hints everywhere; `ruff` and `mypy` clean.
