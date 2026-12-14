@@ -3,7 +3,10 @@ name = "testkit"
 version = "0.1.0"
 description = "The course's test kit: the tools the student writes, in finished form"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115", "httpx>=0.28", "pydantic>=2.9", "rich>=13", "pandas>=2.2"]
+dependencies = ["fastapi>=0.115", "httpx>=0.28", "pydantic>=2.9", "rich>=13", "pandas>=2.2", "llmkit"]
+
+[tool.uv.sources]
+llmkit = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -14,4 +17,7 @@ packages = [
   "scope_checklist/src/scope_checklist",
   "mock_helpdesk/src/mock_helpdesk",
   "data_checker/src/data_checker",
+  "agent_sim/src/agent_sim",
+  "eval_runner/src/eval_runner",
+  "rag_eval/src/rag_eval",
 ]

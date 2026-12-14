@@ -139,6 +139,16 @@ that only applies to modified copies of their own files; we use them unmodified 
 | dev container features `docker-in-docker`, `uv` | Codespaces / dev container | MIT |
 | GitHub Actions `actions/checkout`, `astral-sh/setup-uv` | CI | MIT |
 
+## Data and ideas adapted from other projects
+
+| Source | What was taken | Where | Licence |
+|---|---|---|---|
+| [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) | 4 injection prompts, adapted | `projects/p07-agent/data/injections.jsonl` | Apache-2.0 |
+| [Lakera Gandalf](https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions) | 6 injection prompts, adapted | `projects/p07-agent/data/injections.jsonl` | MIT |
+| [tau-bench](https://github.com/sierra-research/tau-bench) (Sierra Research) | the simulated-customer idea and its stop convention; code written from scratch | `testkit/agent_sim` | MIT |
+
+Each row of `injections.jsonl` records its own source and licence.
+
 ## Models (downloaded at runtime by `make model`, not redistributed)
 
 | Model (Ollama tag) | Role | Licence |

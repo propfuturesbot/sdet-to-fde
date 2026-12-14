@@ -18,8 +18,10 @@ def licence(dist: md.Distribution) -> str:
     meta = dist.metadata
     text = meta.get("License-Expression") or ""
     if not text:
-        classifiers = [c.split("::")[-1].strip() for c in meta.get_all("Classifier") or [] if c.startswith("License ::")]
-        text = ", ".join(c for c in classifiers if c != "OSI Approved") or (meta.get("License") or "").split("\n")[0]
+        licence_classifiers = [c for c in meta.get_all("Classifier") or [] if c.startswith("License ::")]
+        names = [c.split("::")[-1].strip() for c in licence_classifiers]
+        first_line = (meta.get("License") or "").split("\n")[0]
+        text = ", ".join(n for n in names if n != "OSI Approved") or first_line
     return re.sub(r"\s+", " ", text).strip()[:60] or "see upstream"
 
 
