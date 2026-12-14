@@ -25,8 +25,26 @@ jobs:
       - run: uv sync --all-packages --frozen
       - run: make lint
       - run: make types
-      # TODO: block outbound network while the tests run (tests must never call the internet).
-      - run: make test
+      - name: Tests, with outbound network blocked
+        # pytest-socket refuses every connection except to localhost: in-process servers, the browser test and
+        # a local Postgres still work; a test (or code under test) that calls the internet fails loudly.
+        env:
+          PYTEST_ADDOPTS: --allow-hosts=127.0.0.1,::1,localhost
+        run: make test
+      - name: Our own secret scan (deploy_check, project 8)
+        run: uv run python -m deploy_check secrets . --allow 'data/generated/*'
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history: a key deleted in a later commit is still leaked
+      - name: gitleaks (MIT), fails on any leak; config in .gitleaks.toml
+        run: >
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.30.0
+          git /repo --config /repo/.gitleaks.toml --redact --verbose --exit-code 1
 
   docker:
     name: Docker image and /health

@@ -20,4 +20,6 @@ packages = [
   "agent_sim/src/agent_sim",
   "eval_runner/src/eval_runner",
   "rag_eval/src/rag_eval",
+  "deploy_check/src/deploy_check",
+  "ops_check/src/ops_check",
 ]
