@@ -1,0 +1,130 @@
+# The course environment: `make up` starts helios, postgres and ollama; nothing listens beyond localhost.
+# The model download is optional and separate: `make model` (compose profile "models").
+name: sdet-to-fde
+
+x-helios-image: &helios-image
+  build: .
+  image: sdet-to-fde/helios:local
+  environment:
+    HELIOS_DATA_DIR: /data
+  volumes:
+    - helios-data:/data
+
+services:
+  # One-shot: seed Helios if the volume is empty, then write billing.db out as SQL for Postgres.
+  helios-seed:
+    <<: *helios-image
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        test -f /data/helpdesk.db || helios seed
+        python - <<'PY'
+        import sqlite3
+
+        def lit(v):
+            if v is None:
+                return "NULL"
+            if isinstance(v, (int, float)):
+                return str(v)
+            return "'" + str(v).replace("'", "''") + "'"
+
+        db = sqlite3.connect("/data/billing.db")
+        tables = db.execute("SELECT name, sql FROM sqlite_master WHERE type = 'table' ORDER BY name").fetchall()
+        with open("/data/billing.sql.tmp", "w") as out:
+            out.write("BEGIN;\n")
+            for name, _ in tables:
+                out.write(f'DROP TABLE IF EXISTS "{name}" CASCADE;\n')
+            for name, ddl in tables:
+                out.write(ddl + ";\n")
+                for row in db.execute(f'SELECT * FROM "{name}"'):
+                    out.write(f'INSERT INTO "{name}" VALUES (' + ", ".join(lit(v) for v in row) + ");\n")
+            out.write("COMMIT;\n")
+        PY
+        mv /data/billing.sql.tmp /data/billing.sql
+        echo "billing.sql written"
+
+  helios:
+    <<: *helios-image
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HELIOS_DATA_DIR: /data
+      # The local model, through Ollama's OpenAI-compatible API. Override in .env to bring your own.
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+    ports:
+      - "127.0.0.1:${HELIOS_PORT:-8000}:8000"
+    depends_on:
+      helios-seed:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: course
+      POSTGRES_DB: billing
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U course -d billing"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: load the billing system into Postgres (same tables and rows as billing.db). Safe to re-run.
+  billing-pg:
+    image: pgvector/pgvector:pg17
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGUSER: course
+      PGPASSWORD: course
+      PGDATABASE: billing
+      PGOPTIONS: -c client_min_messages=warning
+    volumes:
+      - helios-data:/data:ro
+    command: ["sh", "-c", "psql -v ON_ERROR_STOP=1 -q -f /data/billing.sql && psql -c 'CREATE EXTENSION IF NOT EXISTS vector'"]
+    depends_on:
+      helios-seed:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+  # Optional, slow the first time (about 2.8 GB): `make model`.
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["models"]
+    restart: "no"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+    entrypoint: ["sh", "-c"]
+    command:
+      - ollama pull "$${LLM_MODEL}" && ollama pull "$${EMBED_MODEL}" && ollama list
+    depends_on:
+      - ollama
+
+volumes:
+  helios-data:
+  postgres-data:
+  ollama-data:

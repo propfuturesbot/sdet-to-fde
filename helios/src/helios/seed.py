@@ -50,22 +50,38 @@ TOPICS: list[tuple[str, list[str], list[str]]] = [
     ),
     (
         "refund",
-        ["Refund for an order I cancelled", "Partial refund request for a damaged item", "Where is my refund?"],
+        [
+            "Refund for an order I cancelled",
+            "Partial refund request for a damaged item",
+            "Where is my refund?",
+        ],
         ["refund", "orders"],
     ),
     (
         "integration",
-        ["Slack integration stopped posting", "Webhook deliveries failing with 401", "API returns 429 all day"],
+        [
+            "Slack integration stopped posting",
+            "Webhook deliveries failing with 401",
+            "API returns 429 all day",
+        ],
         ["integration", "api"],
     ),
     (
         "bug",
-        ["Ticket list does not load in Safari", "Attachments over 10 MB fail to upload", "Search misses new tickets"],
+        [
+            "Ticket list does not load in Safari",
+            "Attachments over 10 MB fail to upload",
+            "Search misses new tickets",
+        ],
         ["bug"],
     ),
     (
         "data",
-        ["Export all tickets to CSV", "How long do you keep deleted tickets?", "Delete a customer's data (GDPR)"],
+        [
+            "Export all tickets to CSV",
+            "How long do you keep deleted tickets?",
+            "Delete a customer's data (GDPR)",
+        ],
         ["data", "privacy"],
     ),
     (
@@ -152,14 +168,22 @@ def build(data_dir: Path, seed: int = 20261213) -> dict[str, int]:
         )
 
     orders: list[Order] = []
-    products = [("Starter seat", 1500), ("Team seat", 3900), ("Business seat", 9900), ("Onboarding pack", 25000)]
+    products = [
+        ("Starter seat", 1500),
+        ("Team seat", 3900),
+        ("Business seat", 9900),
+        ("Onboarding pack", 25000),
+    ]
     for n in range(N_ORDERS):
         acc = rng.choice(accounts)
-        items = []
+        items: list[dict[str, int | str]] = []
+        line_totals: list[int] = []
         for _ in range(rng.randint(1, 3)):
             name, price = rng.choice(products)
-            items.append({"name": name, "quantity": rng.randint(1, 5), "unit_cents": price})
-        total = sum(i["quantity"] * i["unit_cents"] for i in items)
+            quantity = rng.randint(1, 5)
+            items.append({"name": name, "quantity": quantity, "unit_cents": price})
+            line_totals.append(quantity * price)
+        total = sum(line_totals)
         orders.append(
             Order(
                 id=f"ord_{100001 + n}",
@@ -174,7 +198,7 @@ def build(data_dir: Path, seed: int = 20261213) -> dict[str, int]:
         )
 
     with Session(engine, expire_on_commit=False) as s:
-        s.add_all(accounts + tickets + orders)
+        s.add_all([*accounts, *tickets, *orders])
         s.commit()
 
     billed = _build_billing(data_dir, accounts, tickets)
@@ -216,17 +240,29 @@ def _build_billing(data_dir: Path, accounts: list[Account], tickets: list[Ticket
         conn.execute(
             customers.insert(),
             [
-                {"id": a.id.replace("acc_", "cus_"), "name": a.name, "helpdesk_account_id": a.id, "timezone": a.timezone}
+                {
+                    "id": a.id.replace("acc_", "cus_"),
+                    "name": a.name,
+                    "helpdesk_account_id": a.id,
+                    "timezone": a.timezone,
+                }
                 for a in accounts
             ]
             + [
-                {"id": dup, "name": next(a.name for a in accounts if a.id == acc) + " Inc", "helpdesk_account_id": None,
-                 "timezone": tz_of[acc]}
+                {
+                    "id": dup,
+                    "name": next(a.name for a in accounts if a.id == acc) + " Inc",
+                    "helpdesk_account_id": None,
+                    "timezone": tz_of[acc],
+                }
                 for acc, dup in DUPLICATE_ACCOUNTS.items()
             ],
         )
         conn.execute(
             usage.insert(),
-            [{"customer_id": c, "day": d, "tickets": n} for (c, d), n in sorted(rows.items(), key=lambda kv: str(kv[0]))],
+            [
+                {"customer_id": c, "day": d, "tickets": n}
+                for (c, d), n in sorted(rows.items(), key=lambda kv: str(kv[0]))
+            ],
         )
     return len(rows)

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -43,7 +43,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.faults.update(values)
         except KeyError as exc:
             return JSONResponse(
-                {"error": {"code": "unknown_fault", "message": f"Unknown fault: {exc.args[0]}"}}, status_code=422
+                {"error": {"code": "unknown_fault", "message": f"Unknown fault: {exc.args[0]}"}},
+                status_code=422,
             )
         return JSONResponse({"active": app.state.faults.active()})
 
