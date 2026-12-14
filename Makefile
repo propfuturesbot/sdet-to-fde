@@ -44,8 +44,9 @@ billing-pg: ## Reload the billing database into Postgres from billing.db
 	$(COMPOSE) run --rm helios-seed
 	$(COMPOSE) run --rm billing-pg
 
-test: ## Run the test suite
+test: ## Run the tests: every solution, then every starter (its seeded bugs must be caught)
 	uv run pytest -q
+	@if ls projects/p*/tests >/dev/null 2>&1; then uv run pytest -q projects --tree starter; fi
 
 lint: ## Ruff lint and format check
 	uv run ruff check .
