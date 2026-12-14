@@ -1,0 +1,83 @@
+name: Nightly regression
+
+# The full eval every night, gated against the pinned baseline, plus the weekly report, the 2 a.m. drill and a
+# real load run on the streaming endpoint. Safe without secrets: model answers are replayed from the recorded
+# cassettes (LLM_MODE=replay; a missing recording fails, it never calls a model), and the load test talks to a
+# stand-in model on 127.0.0.1.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"  # 03:17 UTC, off the hour when scheduled runs pile up
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-regression
+  cancel-in-progress: false
+
+env:
+  LLM_MODE: replay
+
+jobs:
+  eval:
+    name: Eval, gate and weekly report
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --frozen
+      - name: Eval the tagging setups on the golden set (replayed answers)
+        env:
+          PYTHONPATH: projects/p05-classify/solution/src
+        run: |
+          mkdir -p nightly
+          for task in routed small strong; do
+            uv run python -m eval_runner run projects/p05-classify/data/golden.jsonl \
+              --task "ticket_ai.evaluate:$task" --scorer exact --scorer in_set \
+              --labels login,sso,billing,refund,integration,bug,data,howto \
+              --name "$task" --out "nightly/$task.json"
+          done
+      - name: Gate tonight's production setup against the pinned baseline
+        run: |
+          uv run python -m ops_check gate projects/p09-operate/data/runs/routed.json nightly/routed.json \
+            --max-drop 0.05 --max-regressions 1 | tee nightly/gate.txt
+      - name: Weekly quality report and the 2 a.m. drill
+        if: always()
+        env:
+          PYTHONPATH: projects/p09-operate/solution/src
+        run: |
+          uv run python -m helios_ops week --out nightly/weekly-quality-report.md --json-out nightly/week.json
+          uv run python -m helios_ops drills | tee nightly/drills.txt
+          cat nightly/weekly-quality-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-regression
+          path: nightly/
+          retention-days: 30
+
+  load:
+    name: Load test the streaming endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --frozen
+      - name: 20 users for 15 s; fail on TTFT p95 > 1.5 s, stream p95 > 3 s or > 1% failures
+        run: OUT=nightly/load projects/p09-operate/scripts/load_test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-load
+          path: nightly/
+          retention-days: 30

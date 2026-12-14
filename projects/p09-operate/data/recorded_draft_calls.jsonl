@@ -1,0 +1,6 @@
+{"model": "qwen3:4b", "input_tokens": 135, "output_tokens": 1802, "latency_ms": 44761.6}
+{"model": "qwen3:4b", "input_tokens": 139, "output_tokens": 2123, "latency_ms": 74053.5}
+{"model": "qwen3:4b", "input_tokens": 154, "output_tokens": 1401, "latency_ms": 75968.3}
+{"model": "qwen3:4b", "input_tokens": 162, "output_tokens": 1329, "latency_ms": 48238.9}
+{"model": "qwen3:4b", "input_tokens": 166, "output_tokens": 3213, "latency_ms": 45597.2}
+{"model": "qwen3:4b", "input_tokens": 143, "output_tokens": 658, "latency_ms": 43024.9}
