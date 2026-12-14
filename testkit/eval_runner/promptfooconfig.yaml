@@ -1,0 +1,52 @@
+# Then the tool: the project 5 classifier eval in promptfoo (MIT, Node). Not run in CI.
+#
+#   npx promptfoo@latest eval -c testkit/eval_runner/promptfooconfig.yaml     (from the repository root)
+#   npx promptfoo@latest view
+#
+# The same idea as eval_runner: one prompt file (versioned in the repo), several models side by side, a golden
+# label per test and assertions as scorers. promptfoo adds a web viewer and many providers; ours adds redaction
+# before the call, repeated runs with an agreement rate, and per-case diffs between two runs.
+description: Helios ticket classifier, classify.v1
+
+prompts:
+  - id: classify-v1
+    raw: |
+      [
+        {"role": "system", "content": {{ prompt | dump }}},
+        {"role": "user", "content": {{ ticket | dump }}}
+      ]
+
+providers:
+  - id: ollama:chat:qwen3:1.7b
+    config: {temperature: 0, format: json}
+  - id: ollama:chat:qwen3:4b
+    config: {temperature: 0, format: json}
+
+defaultTest:
+  vars:
+    prompt: file://../../projects/p05-classify/solution/src/ticket_ai/prompts/classify.v1.md
+  assert:
+    - type: is-json
+    - type: javascript  # the label must be one of the eight (our LabelInSet scorer)
+      value: >-
+        ["login","sso","billing","refund","integration","bug","data","howto"].includes(JSON.parse(output).label)
+    - type: javascript  # the golden label (our ExactMatch scorer)
+      value: JSON.parse(output).label === context.vars.expected
+
+# Tickets are already redacted here: promptfoo sends exactly what it is given.
+tests:
+  - vars:
+      ticket: "Subject: Two-factor code never arrives\n\nThe two-factor code never arrives by SMS.\n\n[EMAIL_1]"
+      expected: login
+  - vars:
+      ticket: "Subject: Doppelte Abbuchung\n\nUns wurde der Tarif Starter diesen Monat doppelt abgebucht.\n\n[EMAIL_1]"
+      expected: billing
+  - vars:
+      ticket: "Subject: Où est mon remboursement ?\n\nLe remboursement de [ORDER_1] n'est toujours pas arrivé."
+      expected: refund
+  - vars:
+      ticket: "Subject: Slack integration stopped posting\n\nThe Slack integration stopped posting new tickets."
+      expected: integration
+  - vars:
+      ticket: "Subject: Non riesco ad accedere\n\nHo reimpostato la password e ora non riesco più ad accedere."
+      expected: login
