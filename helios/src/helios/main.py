@@ -22,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="Helios Support", version=__version__, lifespan=lifespan)
+    settings.data_dir.mkdir(parents=True, exist_ok=True)  # a fresh checkout has no data folder yet
     engine = make_engine(settings.helpdesk_db_url)
     Base.metadata.create_all(engine)
     app.state.settings = settings
