@@ -1,0 +1,30 @@
+{% import "macros.html" as ui %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Console{% endblock %} · Helios Support</title>
+  <link rel="stylesheet" href="/console/static/console.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/console" aria-label="Helios Support console, inbox">
+        <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="1" y="1" width="18" height="18" rx="4"/><path d="M5 13h10"/></svg>
+        <span class="brand-name">Helios</span>
+        <span class="brand-product">Support console</span>
+      </a>
+      <nav class="mainnav" aria-label="Console">
+        <ul>
+          <li><a href="/console"{% if nav == "inbox" %} aria-current="page"{% endif %}>Inbox</a></li>
+          <li><a href="/console/reports"{% if nav == "reports" %} aria-current="page"{% endif %}>Reports</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page{% block page_class %}{% endblock %}" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block main %}
+<div class="empty empty-page">
+  <h1>{{ what }} was not found</h1>
+  <p>It may have been merged or the link may be mistyped. Check the number, or go back to the inbox and search for it.</p>
+  <a class="button button-primary" href="/console">Back to inbox</a>
+</div>
+{% endblock %}

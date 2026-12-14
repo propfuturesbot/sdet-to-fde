@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}{% if params.status %}{{ params.status | capitalize }} tickets{% else %}Inbox{% endif %}{% endblock %}
+{% block page_class %} page-inbox{% endblock %}
+{% block main %}
+<div class="inbox-layout">
+  <nav class="views" aria-label="Ticket status">
+    <h2 class="views-title" id="views-title">Views</h2>
+    <ul aria-labelledby="views-title">
+      <li>
+        <a href="{{ link(status='', page=1) }}"{% if not params.status %} aria-current="page"{% endif %}>
+          <span class="views-label">All tickets</span>
+          <span class="views-count" data-testid="status-count-all">{{ all_count | num }}</span>
+        </a>
+      </li>
+      {% for s in STATUSES %}
+      <li>
+        <a href="{{ link(status=s, page=1) }}"{% if params.status == s %} aria-current="page"{% endif %}>
+          {{ ui.status(s) }}
+          <span class="views-count" data-testid="status-count-{{ s }}">{{ counts[s] | num }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <section class="inbox-main" aria-labelledby="inbox-title">
+    <div class="page-head">
+      <h1 id="inbox-title">{% if params.status %}{{ params.status | capitalize }} tickets{% else %}All tickets{% endif %}</h1>
+      <p class="page-meta" data-testid="result-count" aria-live="polite">
+        {% if total %}{{ first | num }}–{{ last | num }} of {{ total | num }}{% else %}No tickets{% endif %}
+      </p>
+    </div>
+
+    <form class="filters" method="get" action="/console" role="search" aria-label="Filter tickets">
+      {% if params.status %}<input type="hidden" name="status" value="{{ params.status }}">{% endif %}
+      <div class="field field-search">
+        <label for="f-q">Search</label>
+        <div class="input-icon">
+          {{ ui.icon("search") }}
+          <input id="f-q" name="q" type="search" value="{{ params.q }}" placeholder="Subject, message, email or #id" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-priority">Priority</label>
+        <select id="f-priority" name="priority">
+          <option value="">Any priority</option>
+          {% for p in PRIORITIES %}<option value="{{ p }}"{% if params.priority == p %} selected{% endif %}>{{ p | capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-account">Account</label>
+        <select id="f-account" name="account">
+          <option value="">Any account</option>
+          {% for acc_id, acc_name in accounts %}<option value="{{ acc_id }}"{% if params.account == acc_id %} selected{% endif %}>{{ acc_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="filters-actions">
+        <button type="submit" class="button button-primary">Apply filters</button>
+        {% if filtered %}<a class="button button-quiet" href="{{ link(priority='', account='', q='', page=1) }}">Clear</a>{% endif %}
+      </div>
+    </form>
+
+    {% if rows %}
+    <div class="table-wrap">
+      <table class="table tickets-table">
+        <caption class="visually-hidden">Tickets, most recently updated first</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-id">Ticket</th>
+            <th scope="col" class="col-subject">Subject</th>
+            <th scope="col" class="col-account">Account</th>
+            <th scope="col" class="col-status">Status</th>
+            <th scope="col" class="col-priority">Priority</th>
+            <th scope="col" class="col-lang">Language</th>
+            <th scope="col" class="col-updated">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t, account_name in rows %}
+          <tr>
+            <td class="col-id">{{ ui.ticket_id(t.id) }}</td>
+            <td class="col-subject">
+              <a class="row-link" href="/console/tickets/{{ t.id }}">{{ t.subject }}</a>
+              <span class="row-sub">{{ ui.status(t.status) }}<span>{{ account_name }}</span></span>
+            </td>
+            <td class="col-account"><a class="account-link" href="/console/accounts/{{ t.account_id }}">{{ account_name }}</a></td>
+            <td class="col-status">{{ ui.status(t.status) }}</td>
+            <td class="col-priority">{{ ui.priority(t.priority) }}</td>
+            <td class="col-lang"><abbr title="{{ LANGUAGES.get(t.language, t.language) }}">{{ t.language | upper }}</abbr></td>
+            <td class="col-updated"><time datetime="{{ t.updated_at | iso }}">{{ t.updated_at | dt }}</time></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="Pagination">
+      {% if page > 1 %}<a class="button button-quiet" href="{{ link(page=page - 1) }}" rel="prev">{{ ui.icon("prev") }}Previous</a>{% else %}<span class="button button-quiet" aria-disabled="true">{{ ui.icon("prev") }}Previous</span>{% endif %}
+      <span class="pager-status">Page {{ page }} of {{ pages }}</span>
+      {% if page < pages %}<a class="button button-quiet" href="{{ link(page=page + 1) }}" rel="next">Next{{ ui.icon("next") }}</a>{% else %}<span class="button button-quiet" aria-disabled="true">Next{{ ui.icon("next") }}</span>{% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="empty" role="status">
+      <h2>No tickets match these filters</h2>
+      {% if filtered %}
+      <p>Nothing {% if params.status %}{{ params.status }} {% endif %}matches{% if params.q %} “{{ params.q }}”{% endif %} with the filters you chose. Try a shorter search, or widen the priority and account.</p>
+      <a class="button button-primary" href="{{ link(priority='', account='', q='', page=1) }}">Clear filters</a>
+      {% else %}
+      <p>There are no {{ params.status }} tickets right now. New tickets from email, chat, web and phone appear here as they arrive.</p>
+      <a class="button button-quiet" href="/console">Show all tickets</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% macro status(value) -%}
+<span class="status status-{{ value }}"><span class="status-mark" aria-hidden="true"></span>{{ value | capitalize }}</span>
+{%- endmacro %}
+
+{% macro priority(value) -%}
+<span class="priority priority-{{ value }}">{{ value | capitalize }}</span>
+{%- endmacro %}
+
+{% macro ticket_id(id) -%}
+<span class="ticket-id">#{{ id }}</span>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+{%- if name == "search" %}<circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/>
+{%- elif name == "prev" %}<path d="m10 3.5-4.5 4.5 4.5 4.5"/>
+{%- elif name == "next" %}<path d="m6 3.5 4.5 4.5-4.5 4.5"/>
+{%- elif name == "check" %}<path d="m3.5 8.5 3 3 6-7"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}

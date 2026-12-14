@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_class %} page-reports{% endblock %}
+{% block main %}
+<div class="page-head">
+  <h1>Backlog</h1>
+  <p class="page-meta">As of {{ as_of | dt }} UTC</p>
+</div>
+
+<dl class="summary summary-stats" aria-label="Backlog summary">
+  <div><dt>Open</dt><dd class="stat" data-testid="stat-open"><a href="/console?status=open">{{ by_status.open | num }}</a></dd></div>
+  <div><dt>Pending</dt><dd class="stat" data-testid="stat-pending"><a href="/console?status=pending">{{ by_status.pending | num }}</a></dd></div>
+  <div><dt>Urgent and unresolved</dt><dd class="stat" data-testid="stat-urgent">{{ by_priority.urgent | num }}</dd></div>
+  <div><dt>Oldest open ticket</dt><dd class="stat" data-testid="stat-oldest">{{ oldest_age }} days</dd></div>
+</dl>
+
+<section class="panel chart-panel" aria-labelledby="weekly-title">
+  <div class="panel-head">
+    <h2 id="weekly-title" class="panel-title">New tickets per week</h2>
+    <p class="panel-note">Last 12 weeks, latest week highlighted</p>
+  </div>
+  <figure class="wchart">
+    <div class="wchart-body" aria-hidden="true">
+      <div class="wchart-plot">
+        {% for t in ticks %}
+        <span class="wchart-grid" style="bottom: {{ (t / scale_max * 100) | round(2) }}%"><span class="wchart-tick">{{ t }}</span></span>
+        {% endfor %}
+        <div class="wchart-bars">
+          {% for w in weeks %}
+          <div class="wchart-col{% if loop.last %} is-current{% endif %}">
+            <span class="wchart-bar" data-testid="chart-week-{{ loop.index }}" style="height: {{ (w.count / scale_max * 100) | round(2) }}%">{% if loop.last %}<span class="wchart-value">{{ w.count }}</span>{% endif %}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="wchart-labels">
+        {% for w in weeks %}<span class="{% if loop.index0 % 2 == 0 and not loop.last %}wchart-label-minor{% endif %}">{{ w.end.day }} {{ w.end.strftime("%b") }}</span>{% endfor %}
+      </div>
+    </div>
+    <figcaption class="panel-note">Each bar is the seven days ending on the date below it.</figcaption>
+    <table class="visually-hidden">
+      <caption>New tickets per week</caption>
+      <thead><tr><th scope="col">Week ending</th><th scope="col">New tickets</th></tr></thead>
+      <tbody>{% for w in weeks %}<tr><td>{{ w.end | date }}</td><td>{{ w.count }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </figure>
+</section>
+
+<div class="reports-grid">
+  <section class="panel" aria-labelledby="status-title">
+    <h2 id="status-title" class="panel-title">All tickets by status</h2>
+    <ul class="barlist">
+      {% for s in STATUSES %}
+      <li>
+        <a class="barlist-label" href="/console?status={{ s }}">{{ ui.status(s) }}</a>
+        <span class="barlist-track" aria-hidden="true"><span class="barlist-fill{% if s == 'open' %} barlist-fill-accent{% endif %}" style="width: {{ (by_status[s] / status_max * 100) | round(1) }}%"></span></span>
+        <span class="barlist-value" data-testid="report-status-{{ s }}">{{ by_status[s] | num }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="priority-title">
+    <h2 id="priority-title" class="panel-title">Unresolved by priority</h2>
+    <ul class="barlist">
+      {% for p in PRIORITIES %}
+      <li>
+        <span class="barlist-label">{{ ui.priority(p) }}</span>
+        <span class="barlist-track" aria-hidden="true"><span class="barlist-fill" style="width: {{ (by_priority[p] / priority_max * 100) | round(1) }}%"></span></span>
+        <span class="barlist-value" data-testid="report-priority-{{ p }}">{{ by_priority[p] | num }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="panel" aria-labelledby="oldest-title">
+  <div class="panel-head">
+    <h2 id="oldest-title" class="panel-title">Oldest open tickets</h2>
+    <a class="panel-link" href="/console?status=open">All open tickets</a>
+  </div>
+  {% if oldest %}
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <caption class="visually-hidden">The ten oldest open tickets</caption>
+      <thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col" class="hide-sm">Account</th><th scope="col" class="hide-sm">Priority</th><th scope="col" class="hide-sm">Opened</th><th scope="col" class="num">Age</th></tr></thead>
+      <tbody>
+      {% for t, account_name in oldest %}
+        <tr>
+          <td>{{ ui.ticket_id(t.id) }}</td>
+          <td class="cell-wrap"><a class="row-link" href="/console/tickets/{{ t.id }}">{{ t.subject }}</a></td>
+          <td class="cell-wrap hide-sm"><a class="account-link" href="/console/accounts/{{ t.account_id }}">{{ account_name }}</a></td>
+          <td class="hide-sm">{{ ui.priority(t.priority) }}</td>
+          <td class="hide-sm"><time datetime="{{ t.created_at | iso }}">{{ t.created_at | date }}</time></td>
+          <td class="num">{{ (as_of - t.created_at).days }} days</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="panel-empty">No open tickets. The backlog is clear.</p>
+  {% endif %}
+</section>
+{% endblock %}

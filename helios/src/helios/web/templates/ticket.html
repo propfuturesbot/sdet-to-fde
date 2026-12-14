@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}#{{ ticket.id }} {{ ticket.subject }}{% endblock %}
+{% block page_class %} page-ticket{% endblock %}
+{% block main %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/console">Inbox</a></li>
+    <li><a href="/console/accounts/{{ account.id }}">{{ account.name }}</a></li>
+    <li><span aria-current="page">{{ ui.ticket_id(ticket.id) }}</span></li>
+  </ol>
+</nav>
+
+{% if updated %}
+<div class="flash" role="status" data-testid="flash">{{ ui.icon("check") }}<span>Ticket updated. Status is {{ ticket.status }}, priority is {{ ticket.priority }}.</span></div>
+{% endif %}
+
+<header class="ticket-head">
+  <p class="ticket-ref">{{ ui.ticket_id(ticket.id) }} · via {{ ticket.channel }}</p>
+  <h1 id="ticket-title">{{ ticket.subject }}</h1>
+  <p class="ticket-states">
+    <span data-testid="ticket-status">{{ ui.status(ticket.status) }}</span>
+    <span data-testid="ticket-priority">{{ ui.priority(ticket.priority) }} priority</span>
+  </p>
+</header>
+
+<div class="ticket-layout">
+  <section class="message" aria-labelledby="message-title">
+    <h2 id="message-title" class="visually-hidden">Message</h2>
+    <p class="message-from"><span class="message-sender">{{ ticket.requester_email }}</span> wrote on <time datetime="{{ ticket.created_at | iso }}">{{ ticket.created_at | dt }}</time></p>
+    <div class="message-body" lang="{{ ticket.language }}">{{ ticket.body }}</div>
+  </section>
+
+  <aside class="ticket-side" aria-label="Ticket details">
+    <form class="panel props" method="post" action="/console/tickets/{{ ticket.id }}" aria-labelledby="props-title">
+      <h2 id="props-title" class="panel-title">Status and priority</h2>
+      <div class="field">
+        <label for="t-status">Status</label>
+        <select id="t-status" name="status">
+          {% for s in STATUSES %}<option value="{{ s }}"{% if ticket.status == s %} selected{% endif %}>{{ s | capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-priority">Priority</label>
+        <select id="t-priority" name="priority">
+          {% for p in PRIORITIES %}<option value="{{ p }}"{% if ticket.priority == p %} selected{% endif %}>{{ p | capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="button button-primary button-block">Save changes</button>
+    </form>
+
+    <section class="panel" aria-labelledby="details-title">
+      <h2 id="details-title" class="panel-title">Details</h2>
+      <dl class="facts">
+        <div><dt>Requester</dt><dd class="cell-wrap">{{ ticket.requester_email }}</dd></div>
+        <div><dt>Account</dt><dd><a href="/console/accounts/{{ account.id }}">{{ account.name }}</a><span class="facts-sub">{{ account.plan | capitalize }} plan · {{ other_open }} other unresolved</span></dd></div>
+        <div><dt>Channel</dt><dd>{{ ticket.channel | capitalize }}</dd></div>
+        <div><dt>Language</dt><dd>{{ LANGUAGES.get(ticket.language, ticket.language) }}</dd></div>
+        <div><dt>Created</dt><dd><time datetime="{{ ticket.created_at | iso }}">{{ ticket.created_at | dt }}</time></dd></div>
+        <div><dt>Updated</dt><dd><time datetime="{{ ticket.updated_at | iso }}">{{ ticket.updated_at | dt }}</time></dd></div>
+      </dl>
+      <h3 class="facts-heading" id="tags-title">Tags</h3>
+      {% if ticket.tags %}
+      <ul class="tags" aria-labelledby="tags-title">{% for tag in ticket.tags %}<li class="tag">{{ tag }}</li>{% endfor %}</ul>
+      {% else %}<p class="panel-empty">No tags</p>{% endif %}
+    </section>
+  </aside>
+  <section class="panel ticket-timeline" aria-labelledby="timeline-title">
+    <h2 id="timeline-title" class="panel-title">Timeline</h2>
+    <ol class="timeline">
+      <li>
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <span class="timeline-what">Created by {{ ticket.requester_email }} via {{ ticket.channel }}</span>
+        <time class="timeline-when" datetime="{{ ticket.created_at | iso }}">{{ ticket.created_at | dt }}</time>
+      </li>
+      {% if ticket.updated_at != ticket.created_at %}
+      <li>
+        <span class="timeline-dot timeline-dot-current" aria-hidden="true"></span>
+        <span class="timeline-what">Last updated, now {{ ticket.status }}</span>
+        <time class="timeline-when" datetime="{{ ticket.updated_at | iso }}">{{ ticket.updated_at | dt }}</time>
+      </li>
+      {% endif %}
+    </ol>
+  </section>
+
+  <section class="panel ticket-orders" aria-labelledby="orders-title">
+    <div class="panel-head">
+      <h2 id="orders-title" class="panel-title">Recent orders for {{ account.name }}</h2>
+      <a class="panel-link" href="/console/accounts/{{ account.id }}">View account</a>
+    </div>
+    {% if orders %}
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <caption class="visually-hidden">Recent orders for {{ account.name }}</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="hide-sm">Status</th><th scope="col" class="num">Total</th><th scope="col" class="hide-sm">Placed</th></tr></thead>
+        <tbody>
+        {% for o in orders %}
+          <tr{% if o.customer_email == ticket.requester_email %} class="is-match"{% endif %}>
+            <td><span class="mono">{{ o.id }}</span></td>
+            <td class="cell-wrap">{{ o.customer_email }}{% if o.customer_email == ticket.requester_email %} <span class="match">Requester</span>{% endif %}</td>
+            <td class="hide-sm">{{ o.status | replace("_", " ") | capitalize }}</td>
+            <td class="num">{{ o.total_cents | money(o.currency) }}</td>
+            <td class="hide-sm"><time datetime="{{ o.created_at | iso }}">{{ o.created_at | date }}</time></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="panel-empty">This account has no orders.</p>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}
