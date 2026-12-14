@@ -1,0 +1,37 @@
+{
+  "tables": {
+    "accounts": {
+      "rows": [10, 1000],
+      "unique": [["id"]],
+      "not_null": ["id", "name", "timezone"],
+      "allowed": {"plan": ["starter", "team", "business"], "region": ["us", "eu", "apac"]}
+    },
+    "tickets": {
+      "rows": [100, 100000],
+      "unique": [["id"]],
+      "not_null": ["id", "account_id", "created_at"],
+      "references": {"account_id": "accounts.id"},
+      "allowed": {
+        "status": ["open", "pending", "solved", "closed"],
+        "priority": ["low", "normal", "high", "urgent"]
+      }
+    },
+    "customers": {
+      "rows": [10, 1000],
+      "unique": [["id"]],
+      "not_null": ["id", "name", "helpdesk_account_id", "timezone"],
+      "references": {"helpdesk_account_id": "accounts.id"}
+    },
+    "daily_ticket_usage": {
+      "rows": [100, 100000],
+      "unique": [["customer_id", "day"]],
+      "not_null": ["customer_id", "day", "tickets"],
+      "references": {"customer_id": "customers.id"},
+      "range": {"tickets": [1, 200]}
+    }
+  },
+  "drift": {
+    "threshold": 0.1,
+    "columns": {"tickets": ["status", "priority"], "accounts": ["plan"]}
+  }
+}
