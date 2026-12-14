@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API rate limits</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="3">
+<meta name="description" content="How many requests you can make, how to read the rate limit headers and how to handle 429 responses.">
+</head>
+<body>
+<article>
+<p>Each API client can make <strong>120 requests per minute</strong> by default. The limit applies per client, not per workspace, so two integrations with separate clients each get their own allowance.</p>
+<h2>Rate limit headers</h2>
+<p>Every API response includes:</p>
+<table>
+  <thead><tr><th>Header</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>X-RateLimit-Limit</code></td><td>Requests allowed in the current window (for example <code>120</code>).</td></tr>
+    <tr><td><code>X-RateLimit-Remaining</code></td><td>Requests left in the current window.</td></tr>
+    <tr><td><code>X-RateLimit-Reset</code></td><td>When the window resets, as a Unix timestamp in seconds.</td></tr>
+  </tbody>
+</table>
+<h2>When you go over the limit</h2>
+<p>Requests over the limit answer <code>429 Too Many Requests</code> with a <code>Retry-After</code> header giving the number of seconds to wait:</p>
+<pre><code>HTTP/1.1 429 Too Many Requests
+Retry-After: 17
+Content-Type: application/json
+
+{"error": {"code": "rate_limited", "message": "Rate limit of 120 requests per minute exceeded."}}</code></pre>
+<p>Wait at least <code>Retry-After</code> seconds before retrying. Do not retry in a tight loop: requests that answer 429 still count towards the limit.</p>
+<h2>Higher limits</h2>
+<p>Business workspaces can ask support to raise the limit for a specific client, up to 600 requests per minute. Before asking, check whether <a href="/help/webhooks-overview">webhooks</a> or the <code>updated_since</code> filter would remove the need to poll.</p>
+</article>
+</body>
+</html>

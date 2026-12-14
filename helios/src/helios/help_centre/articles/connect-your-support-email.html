@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect your support email address</title>
+<meta name="helios:category" content="Getting started">
+<meta name="helios:updated" content="2026-02-17">
+<meta name="helios:version" content="3">
+<meta name="description" content="Forward your support mailbox to Helios and send replies from your own domain.">
+</head>
+<body>
+<article>
+<p>Customers keep writing to the address they already know, such as <code>support@yourcompany.example</code>. Helios receives those emails through forwarding and turns each new conversation into a ticket.</p>
+<h2>1. Forward incoming mail</h2>
+<p>Every workspace has a receiving address of the form <code>&lt;workspace&gt;@in.helios.example</code>. In your email provider, set up automatic forwarding from your support mailbox to that address.</p>
+<h2>2. Verify your sending domain</h2>
+<p>So that replies come from your own address and not from Helios, add the following DNS records for your domain:</p>
+<table>
+  <thead><tr><th>Type</th><th>Name</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>TXT</td><td><code>helios._domainkey</code></td><td>Shown in <strong>Settings &rarr; Email &rarr; Domains</strong></td></tr>
+    <tr><td>TXT</td><td><code>@</code> (SPF)</td><td>Add <code>include:spf.helios.example</code> to your existing record</td></tr>
+    <tr><td>CNAME</td><td><code>bounces</code></td><td><code>bounces.helios.example</code></td></tr>
+  </tbody>
+</table>
+<p>DNS changes can take up to 48 hours to be visible. Select <strong>Check records</strong> to see the current state.</p>
+<h2>3. Send a test</h2>
+<p>Send an email from a personal address to your support mailbox. A new ticket should appear in the inbox within a minute. If it does not, see <a href="/help/emails-not-arriving">Emails are not turning into tickets</a>.</p>
+</article>
+</body>
+</html>

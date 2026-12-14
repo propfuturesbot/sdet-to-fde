@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webhook deliveries are failing</title>
+<meta name="helios:category" content="Troubleshooting">
+<meta name="helios:updated" content="2026-04-15">
+<meta name="helios:version" content="1">
+<meta name="description" content="Diagnose webhook requests that Helios marks as failed, and recover missed events.">
+</head>
+<body>
+<article>
+<p>Open <strong>Settings &rarr; Integrations &rarr; Webhooks</strong> and select the webhook. The <strong>Recent deliveries</strong> list shows the status code your server returned for each attempt.</p>
+<table>
+  <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td><code>401</code> from your server</td><td>Your signature check fails</td><td>Verify against the <strong>raw</strong> body and the right secret. See <a href="/help/verify-webhook-signatures">Verify webhook signatures</a>.</td></tr>
+    <tr><td>Timeout</td><td>Your handler takes more than 10 seconds</td><td>Answer <code>200</code> straight away and process the event in a background job.</td></tr>
+    <tr><td><code>404</code> or <code>405</code></td><td>Wrong URL or method</td><td>The receiver must accept <code>POST</code> at the exact registered URL.</td></tr>
+    <tr><td>TLS error</td><td>Expired or self-signed certificate</td><td>Use a certificate from a public certificate authority.</td></tr>
+  </tbody>
+</table>
+<h2>Duplicate or out-of-order events</h2>
+<p>These are expected, not a fault: delivery is at least once and order is not guaranteed. De-duplicate by event <code>id</code>, and keep the version of a ticket with the newest <code>updated_at</code>.</p>
+<h2>Recover missed events</h2>
+<p>Events dropped after the last retry are not sent again. Use the API with <code>updated_since</code> set to the time of the first failure to fetch the tickets that changed. See <a href="/help/api-pagination">Paginate through tickets</a>.</p>
+<h2>Lost the secret?</h2>
+<p>Secrets cannot be shown again. Choose <strong>Rotate secret</strong>; for 24 hours, Helios signs each request with both the old and the new secret, in two <code>v1</code> values, so you can switch without downtime.</p>
+</article>
+</body>
+</html>

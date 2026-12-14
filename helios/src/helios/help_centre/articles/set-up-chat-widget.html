@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add the chat widget to your website</title>
+<meta name="helios:category" content="Getting started">
+<meta name="helios:updated" content="2026-08-05">
+<meta name="helios:version" content="2">
+<meta name="description" content="Install the Helios chat widget with one script tag and control when it appears.">
+</head>
+<body>
+<article>
+<p>The chat widget lets visitors start a conversation from any page of your site. Chats become tickets with the channel <code>chat</code>. The widget is available on the Team and Business plans.</p>
+<h2>Install</h2>
+<p>Copy the snippet from <strong>Settings &rarr; Channels &rarr; Chat</strong> and paste it just before the closing <code>&lt;/body&gt;</code> tag on every page where the widget should appear:</p>
+<pre><code>&lt;script src="https://widget.helios.example/v2/chat.js"
+        data-workspace="your-workspace"
+        data-region="eu"
+        defer&gt;&lt;/script&gt;</code></pre>
+<p>The <code>data-region</code> value must match your workspace's data region (<code>us</code>, <code>eu</code> or <code>apac</code>).</p>
+<h2>Control when it appears</h2>
+<ul>
+  <li><strong>Business hours only</strong>: outside your hours the widget turns into a contact form.</li>
+  <li><strong>Pages</strong>: show the widget only on URLs that match a pattern, such as <code>/pricing*</code>.</li>
+  <li><strong>Language</strong>: the widget follows the visitor's browser language for its own labels.</li>
+</ul>
+<aside class="note"><p>If the widget does not show up after installation, see <a href="/help/chat-widget-not-showing">The chat widget does not appear</a>.</p></aside>
+</article>
+</body>
+</html>

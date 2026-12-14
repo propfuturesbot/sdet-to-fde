@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delete a requester's personal data</title>
+<meta name="helios:category" content="Data retention and privacy">
+<meta name="helios:updated" content="2026-04-08">
+<meta name="helios:version" content="2">
+<meta name="description" content="Respond to an erasure request by deleting a requester and their tickets, or redacting parts of a ticket.">
+</head>
+<body>
+<article>
+<p>When one of your customers asks you to erase their personal data, Helios gives you two tools.</p>
+<h2>Delete the requester</h2>
+<ol>
+  <li>Open the requester's profile from any of their tickets.</li>
+  <li>Choose <strong>Delete requester and tickets</strong>.</li>
+  <li>Confirm. The requester and all their tickets go to Trash and are permanently removed after 30 days, or immediately if you also empty Trash.</li>
+</ol>
+<p>Only administrators and owners can do this. The action is recorded in the audit log without the deleted content.</p>
+<h2>Redact part of a ticket</h2>
+<p>To keep a ticket but remove something sensitive in it (for example, a card number a customer pasted), select the text in the message and choose <strong>Redact</strong>. The text is replaced with <code>[redacted]</code> everywhere, including in search and in API responses. Redaction cannot be undone.</p>
+<h3>Redact through the API</h3>
+<pre><code>PATCH /api/v2/tickets/10234
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{"redact": ["+1 555 0100", "4111 1111 1111 1111"]}</code></pre>
+<aside class="note"><p>Personal data in backups is removed when those backups expire, within 35 days. See <a href="/help/data-retention">Data retention</a>.</p></aside>
+</article>
+</body>
+</html>

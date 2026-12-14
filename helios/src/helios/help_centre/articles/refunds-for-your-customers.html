@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Refund an order from a ticket</title>
+<meta name="helios:category" content="Refunds and cancellations">
+<meta name="helios:updated" content="2026-07-21">
+<meta name="helios:version" content="2">
+<meta name="description" content="Issue a full or partial refund to your own customer without leaving the ticket.">
+</head>
+<body>
+<article>
+<p>If your store is connected to Helios, agents can see a requester's orders next to the ticket and refund them directly. This article is about refunds <em>your</em> agents give to <em>your</em> customers; for refunds of your Helios subscription, see <a href="/help/refund-policy">Refund policy</a>.</p>
+<h2>Who can refund</h2>
+<p>Administrators and owners can always refund. Agents can refund if an administrator has turned on <strong>Agents can issue refunds</strong> under <strong>Settings &rarr; Orders</strong>, optionally with a maximum amount per refund.</p>
+<h2>Issue a refund</h2>
+<ol>
+  <li>Open the ticket. The <strong>Orders</strong> panel lists orders placed with the requester's email address.</li>
+  <li>Choose the order and select <strong>Refund</strong>.</li>
+  <li>Enter the amount. Leave it at the order total for a full refund, or enter less for a partial refund.</li>
+  <li>Pick a reason and confirm.</li>
+</ol>
+<p>The order status changes to <code>refunded</code> or <code>partially_refunded</code>, and an internal note is added to the ticket.</p>
+<aside class="note"><p>Double-clicking <strong>Refund</strong> never refunds twice: the panel sends each refund with an idempotency key. Developers can do the same through the API; see <a href="/help/idempotent-refunds-api">Create refunds safely with the API</a>.</p></aside>
+</article>
+</body>
+</html>

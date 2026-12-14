@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Export your data</title>
+<meta name="helios:category" content="Data retention and privacy">
+<meta name="helios:updated" content="2026-03-17">
+<meta name="helios:version" content="2">
+<meta name="description" content="Download your tickets, requesters and settings as JSON.">
+</head>
+<body>
+<article>
+<p>Administrators can export the whole workspace at any time, including during the 30 read-only days after cancellation.</p>
+<h2>Full export</h2>
+<ol>
+  <li>Go to <strong>Settings &rarr; Data &rarr; Export</strong>.</li>
+  <li>Choose a date range, or <strong>All time</strong>.</li>
+  <li>Select <strong>Start export</strong>. We email a download link when the file is ready. Large workspaces can take a few hours.</li>
+</ol>
+<p>The export is a ZIP file with one JSON Lines file per object type:</p>
+<pre><code>tickets.jsonl
+requesters.jsonl
+agents.jsonl
+orders.jsonl
+attachments/          (only if "Include attachments" is ticked)</code></pre>
+<p>Download links expire after 7 days. Only one full export can run at a time.</p>
+<h2>Incremental export with the API</h2>
+<p>To keep another system up to date, use <code>GET /api/v2/tickets?updated_since=...</code> with cursor pagination instead of repeated full exports. See <a href="/help/api-pagination">Paginate through tickets</a>.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API errors</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="2">
+<meta name="description" content="The error format and status codes the Helios API uses, and which ones are safe to retry.">
+</head>
+<body>
+<article>
+<p>Errors use standard HTTP status codes and always have the same JSON body:</p>
+<pre><code>{"error": {"code": "not_found", "message": "Ticket 99999 does not exist."}}</code></pre>
+<p>Use <code>code</code> in your program and show <code>message</code> to people; the message wording may change.</p>
+<table>
+  <thead><tr><th>Status</th><th>Typical code</th><th>What it means</th><th>Retry?</th></tr></thead>
+  <tbody>
+    <tr><td>400</td><td><code>bad_request</code></td><td>Malformed request or invalid parameter, such as <code>limit=500</code></td><td>No, fix the request</td></tr>
+    <tr><td>401</td><td><code>unauthorized</code></td><td>Missing, invalid or expired token</td><td>Once, after getting a new token</td></tr>
+    <tr><td>403</td><td><code>forbidden</code></td><td>The client is not allowed to do this</td><td>No</td></tr>
+    <tr><td>404</td><td><code>not_found</code></td><td>The object does not exist</td><td>No</td></tr>
+    <tr><td>409</td><td><code>idempotency_conflict</code></td><td>Same <code>Idempotency-Key</code> sent with a different body</td><td>No</td></tr>
+    <tr><td>422</td><td><code>validation_error</code></td><td>The body is well-formed but a field is invalid</td><td>No</td></tr>
+    <tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests; see <a href="/help/api-rate-limits">rate limits</a></td><td>Yes, after <code>Retry-After</code></td></tr>
+    <tr><td>500</td><td><code>internal_error</code></td><td>Something went wrong on our side</td><td>Yes, with backoff</td></tr>
+    <tr><td>503</td><td><code>unavailable</code></td><td>Temporarily unavailable</td><td>Yes, with backoff</td></tr>
+  </tbody>
+</table>
+<p>For retries, use exponential backoff with jitter, starting at about one second, and give up after a few attempts. Only retry <code>POST</code> requests when they carry an idempotency key.</p>
+</article>
+</body>
+</html>

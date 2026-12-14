@@ -98,6 +98,125 @@ FOREIGN_SUBJECTS = {
     "pt": ["Não consigo entrar", "Cobrança duplicada", "Onde está meu reembolso?"],
 }
 
+# What customers actually write, per topic. Sentences are mixed per ticket so bodies vary but stay on topic
+# (project 5 classifies these, so the words must carry the topic).
+BODY_SENTENCES: dict[str, list[str]] = {
+    "login": [
+        "I reset my password this morning and now the sign-in page just says my credentials are wrong.",
+        "The two-factor code never arrives by SMS, I have waited over {n} minutes.",
+        "After three attempts the account was locked and the unlock email has not come through.",
+        "I can sign in on my phone but not on my work laptop in {browser}.",
+        "Our whole team of {n} agents is locked out since the update.",
+    ],
+    "sso": [
+        "We configured SAML with our identity provider and every login loops back to the sign-in page.",
+        "Okta reports an invalid audience error when we test the Helios app.",
+        "Our SSO certificate expired last week and now nobody on the {plan} plan can sign in.",
+        "Just-in-time provisioning creates the user but gives them no role.",
+    ],
+    "billing": [
+        "Our card was charged twice for the {plan} plan this month.",
+        "The invoice shows {n} seats but we only have {m} agents.",
+        "I need to change the card on file before the next renewal.",
+        "We downgraded to the {plan} plan but were still billed at the old price.",
+        "Can you resend the invoice for last month with our VAT number on it?",
+    ],
+    "refund": [
+        "I cancelled order {order} within a few days and would like a full refund.",
+        "Part of order {order} arrived damaged, can I get a partial refund for those items?",
+        "You confirmed a refund for {order} two weeks ago but nothing has reached my card.",
+        "We were charged for onboarding on {order} that never happened.",
+    ],
+    "integration": [
+        "The Slack integration stopped posting new tickets to our channel yesterday.",
+        "Our webhook endpoint returns 401 for every delivery since we rotated the secret.",
+        "The API answers 429 Too Many Requests all day even though we only sync every {n} minutes.",
+        "Ticket updates arrive at our webhook before the ticket.created event.",
+    ],
+    "bug": [
+        "The ticket list does not load in {browser}, it shows a blank page.",
+        "Attachments larger than 10 MB fail to upload with no error message.",
+        "Search does not find tickets created in the last hour.",
+        "The page freezes when I open a ticket with more than {n} replies.",
+    ],
+    "data": [
+        "Please export all of our tickets to CSV for an audit.",
+        "How long do you keep deleted tickets before they are gone for good?",
+        "One of our customers asked us to delete all of their data under GDPR.",
+        "We need to know which region our data is stored in.",
+    ],
+    "howto": [
+        "How do I add a new agent to my team?",
+        "Where do I set business hours so SLAs pause overnight?",
+        "Can I create a macro that replies to refund requests?",
+        "Is there a way to route tickets in Spanish to a specific group?",
+    ],
+}
+
+FOREIGN_BODIES: dict[str, dict[str, list[str]]] = {
+    "es": {
+        "login": [
+            "Restablecí mi contraseña y ahora no puedo iniciar sesión.",
+            "El código de verificación nunca llega.",
+        ],
+        "billing": [
+            "Nos cobraron dos veces este mes por el plan {plan}.",
+            "La factura muestra más usuarios de los que tenemos.",
+        ],
+        "refund": [
+            "Cancelé el pedido {order} y quiero un reembolso.",
+            "El reembolso del pedido {order} todavía no llegó.",
+        ],
+    },
+    "de": {
+        "login": [
+            "Nach dem Zurücksetzen des Passworts kann ich mich nicht mehr anmelden.",
+            "Der Bestätigungscode kommt nie an.",
+        ],
+        "billing": [
+            "Uns wurde der Tarif {plan} diesen Monat doppelt abgebucht.",
+            "Die Rechnung zeigt zu viele Lizenzen.",
+        ],
+        "refund": [
+            "Ich habe die Bestellung {order} storniert und möchte mein Geld zurück.",
+            "Die Rückerstattung für {order} fehlt noch.",
+        ],
+    },
+    "fr": {
+        "login": [
+            "Depuis la réinitialisation de mon mot de passe, je ne peux plus me connecter.",
+            "Le code de vérification n'arrive jamais.",
+        ],
+        "billing": [
+            "Nous avons été facturés deux fois ce mois-ci pour le forfait {plan}.",
+            "La facture indique trop de sièges.",
+        ],
+        "refund": [
+            "J'ai annulé la commande {order} et je souhaite être remboursé.",
+            "Le remboursement de {order} n'est toujours pas arrivé.",
+        ],
+    },
+    "pt": {
+        "login": ["Redefini minha senha e agora não consigo entrar.", "O código de verificação nunca chega."],
+        "billing": [
+            "Fomos cobrados duas vezes este mês pelo plano {plan}.",
+            "A fatura mostra mais licenças do que temos.",
+        ],
+        "refund": [
+            "Cancelei o pedido {order} e quero o reembolso.",
+            "O reembolso do pedido {order} ainda não chegou.",
+        ],
+    },
+}
+FOREIGN_TOPICS = ["login", "billing", "refund"]
+GREETINGS = {
+    "en": ("Hi team,", "Thanks"),
+    "es": ("Hola,", "Gracias"),
+    "de": ("Hallo,", "Danke"),
+    "fr": ("Bonjour,", "Merci"),
+    "pt": ("Olá,", "Obrigado"),
+}
+
 
 def _iso(dt: datetime) -> datetime:
     return dt.replace(microsecond=0)
@@ -137,19 +256,36 @@ def build(data_dir: Path, seed: int = 20261213) -> dict[str, int]:
         created = _iso(start + timedelta(seconds=rng.randint(0, DAYS * 86400)))
         # A cluster near midnight UTC makes the billing day differ from the helpdesk day (project 4).
         if n % 17 == 0:
-            created = created.replace(hour=23, minute=rng.randint(30, 59))
+            late = created.replace(hour=23, minute=rng.randint(30, 59))
+            created = late if late <= SEED_END - timedelta(hours=1) else created
+        created = min(created, SEED_END - timedelta(hours=1))
         lang = rng.choices(["en", "es", "de", "fr", "pt"], weights=[86, 5, 4, 3, 2])[0]
-        topic, subjects, tags = rng.choice(TOPICS)
-        subject = rng.choice(FOREIGN_SUBJECTS[lang]) if lang != "en" else rng.choice(subjects)
+        if lang == "en":
+            topic, subjects, tags = rng.choice(TOPICS)
+            subject = rng.choice(subjects)
+            pool = BODY_SENTENCES[topic]
+            picked = rng.sample(pool, k=min(len(pool), rng.randint(1, 3)))
+        else:
+            topic = rng.choice(FOREIGN_TOPICS)
+            tags = next(t for name, _, t in TOPICS if name == topic)
+            subject = FOREIGN_SUBJECTS[lang][FOREIGN_TOPICS.index(topic)]
+            picked = FOREIGN_BODIES[lang][topic]
+        fill = {
+            "n": rng.randint(3, 40),
+            "m": rng.randint(2, 20),
+            "plan": acc.plan.capitalize(),
+            "order": f"ord_{100001 + rng.randint(0, N_ORDERS - 1)}",
+            "browser": rng.choice(["Safari", "Firefox", "Chrome", "Edge"]),
+        }
         email = fake.email()
-        body = (
-            f"Hi team,\n\n{fake.paragraph(nb_sentences=3)}\n\n"
-            f"You can reach me at {email}"
-            + (f" or {fake.phone_number()}" if rng.random() < 0.3 else "")
-            + ".\n\nThanks"
-        )
+        hello, bye = GREETINGS[lang]
+        contact = f"{email}" + (f" / {fake.phone_number()}" if rng.random() < 0.3 else "")
+        body = f"{hello}\n\n" + " ".join(x.format(**fill) for x in picked) + f"\n\n{contact}\n\n{bye}"
         status = rng.choices(["open", "pending", "solved", "closed"], weights=[2, 1, 4, 5])[0]
-        updated = min(SEED_END, created + timedelta(minutes=rng.randint(5, 60 * 24 * 10)))
+        updated = created + timedelta(minutes=rng.randint(5, 60 * 24 * 10))
+        if updated > SEED_END:  # still being worked on at the end of the world: spread over the last day
+            updated = SEED_END - timedelta(minutes=rng.randint(1, 60 * 24))
+            updated = max(updated, created + timedelta(minutes=1))
         tickets.append(
             Ticket(
                 id=10001 + n,
@@ -167,6 +303,10 @@ def build(data_dir: Path, seed: int = 20261213) -> dict[str, int]:
             )
         )
 
+    # Orders draw from their own random stream, so changes to the tickets above never shift order data.
+    rng = random.Random(seed + 1)
+    fake = Faker("en_US")
+    fake.seed_instance(seed + 1)
     orders: list[Order] = []
     products = [
         ("Starter seat", 1500),

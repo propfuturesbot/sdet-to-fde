@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which plans include single sign-on?</title>
+<meta name="helios:category" content="Account and SSO">
+<meta name="helios:updated" content="2025-07-14">
+<meta name="helios:version" content="1">
+<meta name="description" content="Plan requirements for SAML and OpenID Connect single sign-on.">
+</head>
+<body>
+<article>
+<p>Single sign-on (SSO) lets your agents use your company's identity provider to sign in to Helios.</p>
+<h2>Plan availability</h2>
+<p>SSO is a <strong>Business plan</strong> feature. Workspaces on the Starter and Team plans sign in with a Helios password and, optionally, <a href="/help/two-step-verification">two-step verification</a>.</p>
+<table>
+  <thead><tr><th>Plan</th><th>SAML 2.0</th><th>OpenID Connect</th><th>SCIM provisioning</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td>Team</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td>Business</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  </tbody>
+</table>
+<p>If you are on the Team plan and need SSO, <a href="/help/change-your-plan">upgrade to Business</a>. The upgrade takes effect immediately and you can configure SSO straight away.</p>
+<h2>Supported identity providers</h2>
+<p>Any identity provider that supports SAML 2.0 or OpenID Connect works with Helios. You do not need a special connector.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help Centre</a> / <a href="/help#{{ article.category|lower|replace(' ', '-') }}">{{ article.category }}</a></nav>
+<div class="layout">
+  <article>
+    <h1>{{ article.title }}</h1>
+    <p class="meta">Updated <time datetime="{{ article.updated_at.isoformat() }}">{{ article.updated_label }}</time></p>
+    <div class="prose">
+{{ article.body_html|safe }}
+    </div>
+  </article>
+  <aside class="sidebar">
+    {% if related %}
+    <h2>More in {{ article.category }}</h2>
+    <ul>
+    {% for other in related %}
+      <li><a href="/help/{{ other.slug }}">{{ other.title }}</a></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="helpful">
+      <p>Still need help?</p>
+      <a href="/help/how-to-contact-support">Contact Helios support</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}

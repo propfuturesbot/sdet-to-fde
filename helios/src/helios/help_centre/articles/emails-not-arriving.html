@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emails are not turning into tickets</title>
+<meta name="helios:category" content="Troubleshooting">
+<meta name="helios:updated" content="2026-03-23">
+<meta name="helios:version" content="2">
+<meta name="description" content="Find out why messages sent to your support address do not show up in Helios.">
+</head>
+<body>
+<article>
+<p>Work through these checks in order.</p>
+<h2>1. Is forwarding still on?</h2>
+<p>Send a test email to your support address, then look in that mailbox. If the message is there but not in Helios, the forwarding rule in your email provider is off or points to the wrong receiving address. It must be exactly <code>&lt;workspace&gt;@in.helios.example</code>.</p>
+<h2>2. Is the sender blocked?</h2>
+<p>Check <strong>Settings &rarr; Email &rarr; Blocked senders</strong> and the <strong>Suspended</strong> view in the inbox. Messages that look like spam are suspended rather than turned into tickets.</p>
+<h2>3. Is it a loop?</h2>
+<p>Helios ignores automatic replies (out-of-office messages, delivery reports) and stops accepting mail from a single sender after 20 messages in 10 minutes, to prevent email loops between two systems.</p>
+<h2>4. Is the message too large?</h2>
+<p>Emails larger than 25 MB, including attachments, are rejected and the sender gets a bounce message.</p>
+<h2>Still missing?</h2>
+<p>Look at <strong>Settings &rarr; Email &rarr; Delivery log</strong>, which shows every message received in the last 7 days and what happened to it. If the message is not in the log, it never reached Helios. <a href="/help/how-to-contact-support">Contact support</a> with the time the email was sent and the sender address.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up SAML single sign-on</title>
+<meta name="helios:category" content="Account and SSO">
+<meta name="helios:updated" content="2026-05-04">
+<meta name="helios:version" content="4">
+<meta name="description" content="Connect Helios to your identity provider with SAML 2.0 so agents sign in with company credentials.">
+</head>
+<body>
+<article>
+<p>With single sign-on (SSO), agents sign in to Helios through your company's identity provider instead of a Helios password. Helios supports <strong>SAML 2.0</strong> and <strong>OpenID Connect</strong>. SSO is included in the Team and Business plans.</p>
+<h2>Before you start</h2>
+<ul>
+  <li>You need the <strong>Owner</strong> or <strong>Administrator</strong> role in Helios.</li>
+  <li>You need permission to create an application in your identity provider.</li>
+  <li>Keep one administrator able to sign in with a password until you have tested SSO.</li>
+</ul>
+<h2>1. Create the application in your identity provider</h2>
+<p>Create a new SAML application and use these values from <strong>Settings &rarr; Security &rarr; Single sign-on</strong>:</p>
+<table>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Assertion Consumer Service (ACS) URL</td><td><code>https://&lt;workspace&gt;.helios.example/sso/saml/acs</code></td></tr>
+    <tr><td>Entity ID (audience)</td><td><code>https://&lt;workspace&gt;.helios.example/sso/saml/metadata</code></td></tr>
+    <tr><td>Name ID format</td><td><code>emailAddress</code></td></tr>
+  </tbody>
+</table>
+<h3>Attributes Helios reads</h3>
+<ul>
+  <li><code>email</code> (required)</li>
+  <li><code>first_name</code> and <code>last_name</code> (optional, used for the display name)</li>
+  <li><code>helios_role</code> (optional: <code>light_agent</code>, <code>agent</code> or <code>admin</code>)</li>
+</ul>
+<h2>2. Paste the identity provider details into Helios</h2>
+<p>Paste the identity provider's <strong>SSO URL</strong> and <strong>X.509 signing certificate</strong>, or upload its metadata XML file. Select <strong>Save</strong>.</p>
+<h2>3. Test, then enforce</h2>
+<ol>
+  <li>Select <strong>Test sign-in</strong> in a private browser window.</li>
+  <li>When the test succeeds, choose <strong>Require SSO for all agents</strong>. Owners can always fall back to password plus two-step verification, so you cannot lock yourself out.</li>
+</ol>
+<aside class="note"><p>Seeing an error during sign-in? See <a href="/help/sso-login-errors">Fix single sign-on errors</a>.</p></aside>
+</article>
+</body>
+</html>

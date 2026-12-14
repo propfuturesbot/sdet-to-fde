@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get started with the Helios API</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="3">
+<meta name="description" content="Create API credentials, get an access token and make your first request.">
+</head>
+<body>
+<article>
+<p>The Helios REST API lets your systems read and update tickets, accounts and orders. It uses JSON over HTTPS and OAuth 2.0 client credentials. The current version is <strong>v2</strong>; every path starts with <code>/api/v2</code>.</p>
+<h2>1. Create an API client</h2>
+<p>An administrator creates a client under <strong>Settings &rarr; Integrations &rarr; API clients</strong>. You receive a <code>client_id</code> and a <code>client_secret</code>. The secret is shown once; store it in a secrets manager, never in source code.</p>
+<h2>2. Get an access token</h2>
+<pre><code>curl -X POST https://api.helios.example/oauth/token \
+  -d grant_type=client_credentials \
+  -d client_id=$HELIOS_CLIENT_ID \
+  -d client_secret=$HELIOS_CLIENT_SECRET</code></pre>
+<p>The response looks like this:</p>
+<pre><code>{
+  "access_token": "hlx_at_3f9c...",
+  "token_type": "bearer",
+  "expires_in": 900
+}</code></pre>
+<p>Tokens are valid for <strong>900 seconds (15 minutes)</strong>. Request a new token shortly before the old one expires, or when a request answers <code>401</code>. There are no refresh tokens in the client-credentials flow.</p>
+<h2>3. Make a request</h2>
+<pre><code>curl https://api.helios.example/api/v2/tickets?limit=5 \
+  -H "Authorization: Bearer $TOKEN"</code></pre>
+<h2>Available resources</h2>
+<table>
+  <thead><tr><th>Method and path</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>GET /api/v2/tickets</code></td><td>List tickets, with cursor pagination</td></tr>
+    <tr><td><code>GET /api/v2/tickets/{id}</code></td><td>Read one ticket</td></tr>
+    <tr><td><code>POST /api/v2/tickets</code></td><td>Create a ticket</td></tr>
+    <tr><td><code>PATCH /api/v2/tickets/{id}</code></td><td>Update status, priority, tags or assignee</td></tr>
+    <tr><td><code>GET /api/v2/accounts</code>, <code>GET /api/v2/accounts/{id}</code></td><td>Read accounts</td></tr>
+    <tr><td><code>GET /api/v2/orders/{id}</code>, <code>GET /api/v2/orders?customer_email=</code></td><td>Read orders</td></tr>
+    <tr><td><code>POST /api/v2/refunds</code></td><td>Refund an order (needs an <code>Idempotency-Key</code>)</td></tr>
+    <tr><td><code>POST /api/v2/webhooks</code></td><td>Register a webhook receiver</td></tr>
+  </tbody>
+</table>
+<p>All timestamps are UTC in ISO 8601 format with a <code>Z</code> suffix, for example <code>2026-04-02T09:15:00Z</code>.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create refunds safely with the API</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-07-21">
+<meta name="helios:version" content="2">
+<meta name="description" content="Use the Idempotency-Key header so a retried refund request never refunds twice.">
+</head>
+<body>
+<article>
+<p>Network errors happen. If your refund request times out, you cannot tell whether Helios processed it. The <code>Idempotency-Key</code> header makes it safe to send the same request again.</p>
+<h2>Request</h2>
+<pre><code>POST /api/v2/refunds
+Authorization: Bearer &lt;token&gt;
+Idempotency-Key: 7d2f6a3e-4b1c-4f0e-9a55-2c1d8e7b9f10
+Content-Type: application/json
+
+{"order_id": "ord_100042", "amount_cents": 2500, "reason": "damaged_item"}</code></pre>
+<p>The header is <strong>required</strong> on <code>POST /api/v2/refunds</code>. Use a new random value (a UUID works well) for each refund you intend to make, and reuse it only when retrying that same refund.</p>
+<h2>How Helios treats repeated keys</h2>
+<table>
+  <thead><tr><th>You send</th><th>Helios answers</th></tr></thead>
+  <tbody>
+    <tr><td>A new key</td><td>Creates the refund and returns it</td></tr>
+    <tr><td>The same key with the same body</td><td>Returns the <strong>same</strong> refund; no second refund is made</td></tr>
+    <tr><td>The same key with a different body</td><td><code>409</code> with code <code>idempotency_conflict</code></td></tr>
+  </tbody>
+</table>
+<h2>Partial refunds</h2>
+<p>Set <code>amount_cents</code> lower than the order total. The order status becomes <code>partially_refunded</code>. Several partial refunds are allowed until the order total has been refunded; each needs its own key.</p>
+</article>
+</body>
+</html>

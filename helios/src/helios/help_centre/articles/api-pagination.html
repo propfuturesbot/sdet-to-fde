@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paginate through tickets</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="2">
+<meta name="description" content="Use cursors to read every ticket exactly once, and updated_since to fetch only changes.">
+</head>
+<body>
+<article>
+<p>List endpoints return results one page at a time. Helios uses <strong>cursor pagination</strong>: each page tells you where the next one starts.</p>
+<h2>Parameters</h2>
+<table>
+  <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>limit</code></td><td>Page size, from 1 to 100. Default 50.</td></tr>
+    <tr><td><code>cursor</code></td><td>The <code>next_cursor</code> value from the previous page. Treat it as opaque; do not build or change it.</td></tr>
+    <tr><td><code>updated_since</code></td><td>Only tickets updated at or after this ISO 8601 time.</td></tr>
+    <tr><td><code>status</code></td><td><code>open</code>, <code>pending</code>, <code>solved</code> or <code>closed</code>.</td></tr>
+    <tr><td><code>account_id</code></td><td>Only tickets for one account, such as <code>acc_0012</code>.</td></tr>
+  </tbody>
+</table>
+<h2>Response</h2>
+<pre><code>{
+  "tickets": [ { "id": 10001, "updated_at": "2026-04-01T08:00:00Z", ... } ],
+  "next_cursor": "eyJ1IjoiMjAyNi0wNC0wMVQwODowMDowMFoiLCJpIjoxMDAwMX0"
+}</code></pre>
+<p>When <code>next_cursor</code> is <code>null</code>, you have reached the last page. Results are ordered by <code>updated_at</code>, then <code>id</code>, so a ticket updated while you are paging moves to a later page rather than being skipped.</p>
+<h2>Example: read everything</h2>
+<pre><code>import httpx
+
+def all_tickets(client: httpx.Client) -&gt; list[dict]:
+    tickets, cursor = [], None
+    while True:
+        params = {"limit": 100}
+        if cursor:
+            params["cursor"] = cursor
+        page = client.get("/api/v2/tickets", params=params).json()
+        tickets.extend(page["tickets"])
+        cursor = page["next_cursor"]
+        if cursor is None:
+            return tickets</code></pre>
+<aside class="note"><p>For a regular sync, store the largest <code>updated_at</code> you have seen and pass it as <code>updated_since</code> next time. Expect to see some tickets twice and de-duplicate by <code>id</code>.</p></aside>
+</article>
+</body>
+</html>

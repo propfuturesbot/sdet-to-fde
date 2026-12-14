@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends, FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import func, or_, select
+from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import Session
 
 from helios.db import Account, Order, Ticket
@@ -121,7 +121,11 @@ def inbox(
         base.append(Ticket.account_id == account)
     if q:
         like = f"%{q}%"
-        clauses = [Ticket.subject.ilike(like), Ticket.body.ilike(like), Ticket.requester_email.ilike(like)]
+        clauses: list[ColumnElement[bool]] = [
+            Ticket.subject.ilike(like),
+            Ticket.body.ilike(like),
+            Ticket.requester_email.ilike(like),
+        ]
         if q.lstrip("#").isdigit():
             clauses.append(Ticket.id == int(q.lstrip("#")))
         base.append(or_(*clauses))
@@ -280,7 +284,8 @@ def reports(request: Request, session: SessionDep) -> HTMLResponse:
 
     # Tickets created per week, the last 12 full or partial weeks ending at as_of.
     week_end = as_of
-    weeks = []
+    weeks: list[dict[str, Any]] = []
+    counts: list[int] = []
     for i in range(11, -1, -1):
         end = week_end - timedelta(days=7 * i)
         start = end - timedelta(days=7)
@@ -289,8 +294,9 @@ def reports(request: Request, session: SessionDep) -> HTMLResponse:
             .select_from(Ticket)
             .where(Ticket.created_at > start, Ticket.created_at <= end)
         )
+        counts.append(n or 0)
         weeks.append({"start": start + timedelta(seconds=1), "end": end, "count": n or 0})
-    peak = max((w["count"] for w in weeks), default=0)
+    peak = max(counts, default=0)
     scale_max = max(10, ceil(peak / 50) * 50) if peak > 50 else max(10, ceil(peak / 10) * 10)
     ticks = [round(scale_max * f) for f in (0, 0.25, 0.5, 0.75, 1)]
 

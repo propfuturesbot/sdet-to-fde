@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provision users with SCIM</title>
+<meta name="helios:category" content="Account and SSO">
+<meta name="helios:updated" content="2026-05-04">
+<meta name="helios:version" content="2">
+<meta name="description" content="Create, update and deactivate Helios agents automatically from your identity provider.">
+</head>
+<body>
+<article>
+<p>SCIM 2.0 provisioning keeps your Helios team in step with your identity provider: people are added when they are assigned the Helios application and deactivated when they leave. SCIM is available on the <strong>Business</strong> plan and requires SSO to be set up first.</p>
+<h2>Set it up</h2>
+<ol>
+  <li>In Helios, go to <strong>Settings &rarr; Security &rarr; Provisioning</strong> and select <strong>Generate SCIM token</strong>. The token is shown once.</li>
+  <li>In your identity provider, enable SCIM provisioning for the Helios application with:
+    <ul>
+      <li>Base URL: <code>https://&lt;workspace&gt;.helios.example/scim/v2</code></li>
+      <li>Authentication: Bearer token (the token from step 1)</li>
+    </ul>
+  </li>
+  <li>Assign people or groups to the application.</li>
+</ol>
+<h2>What gets synchronised</h2>
+<table>
+  <thead><tr><th>Identity provider action</th><th>Result in Helios</th></tr></thead>
+  <tbody>
+    <tr><td>Assign user</td><td>Agent created, no invitation email</td></tr>
+    <tr><td>Change name or email</td><td>Agent profile updated</td></tr>
+    <tr><td>Unassign or deactivate user</td><td>Agent deactivated; their tickets stay assigned until reassigned</td></tr>
+  </tbody>
+</table>
+<p>Deactivated agents stop counting as a paid seat from the next billing day.</p>
+</article>
+</body>
+</html>

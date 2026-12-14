@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webhooks</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="2">
+<meta name="description" content="Receive an HTTP request whenever a ticket is created or updated.">
+</head>
+<body>
+<article>
+<p>Instead of polling the API, register a <strong>webhook</strong> and Helios will send an HTTP <code>POST</code> to your server when something happens.</p>
+<h2>Register a receiver</h2>
+<pre><code>POST /api/v2/webhooks
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{"url": "https://hooks.yourcompany.example/helios", "events": ["ticket.created", "ticket.updated"]}</code></pre>
+<p>The response includes a <code>secret</code>. It is returned <strong>only once</strong>; you need it to <a href="/help/verify-webhook-signatures">verify signatures</a>.</p>
+<h2>Events</h2>
+<ul>
+  <li><code>ticket.created</code>: a new ticket was created on any channel.</li>
+  <li><code>ticket.updated</code>: a ticket's status, priority, tags, assignee or messages changed.</li>
+</ul>
+<h2>Payload</h2>
+<pre><code>{
+  "id": "evt_01J9ZK4Q6M",
+  "type": "ticket.updated",
+  "created_at": "2026-04-02T10:41:07Z",
+  "data": {
+    "ticket": { "id": 10234, "status": "pending", "priority": "high", ... }
+  }
+}</code></pre>
+<h2>Delivery</h2>
+<ul>
+  <li>Delivery is <strong>at least once</strong>. Any response other than <code>2xx</code>, or no response within 10 seconds, is retried.</li>
+  <li>Retries happen after about 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours. After the fifth retry the event is dropped and shown as failed under <strong>Settings &rarr; Integrations &rarr; Webhooks</strong>.</li>
+  <li>Because of retries, you can receive the same event more than once. Use the event <code>id</code> to ignore duplicates.</li>
+  <li>Events are not guaranteed to arrive in order. A <code>ticket.updated</code> event can arrive before the <code>ticket.created</code> event for the same ticket. Compare the ticket's <code>updated_at</code> before overwriting newer data.</li>
+</ul>
+</article>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if query %}Search: {{ query }}{% else %}Search{% endif %}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help Centre</a></nav>
+{% if not query %}
+<h1>Search the help centre</h1>
+<p class="lede">Type a word or two, such as "refund" or "webhook signature".</p>
+{% elif hits %}
+<h1>{{ hits|length }} result{{ "" if hits|length == 1 else "s" }} for "{{ query }}"</h1>
+<ul class="results">
+{% for hit in hits %}
+  <li>
+    <a href="/help/{{ hit.article.slug }}">{{ hit.article.title }}</a>
+    <div class="cat">{{ hit.article.category }}</div>
+    <p>{{ hit.snippet }}</p>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<h1>No results for "{{ query }}"</h1>
+<p class="lede">Try fewer or different words, or <a href="/help">browse all topics</a>.</p>
+{% endif %}
+{% endblock %}

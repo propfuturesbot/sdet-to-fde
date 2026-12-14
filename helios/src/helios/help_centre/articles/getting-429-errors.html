@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My integration gets 429 Too Many Requests</title>
+<meta name="helios:category" content="Troubleshooting">
+<meta name="helios:updated" content="2026-04-15">
+<meta name="helios:version" content="1">
+<meta name="description" content="Why an integration hits the API rate limit and how to stay under it.">
+</head>
+<body>
+<article>
+<p>A <code>429</code> response means your API client sent more than its allowance of requests in the current minute. The default is 120 requests per minute per client.</p>
+<h2>Common causes</h2>
+<ul>
+  <li><strong>Polling too often.</strong> Reading every ticket every minute uses the allowance quickly. Use <code>updated_since</code> or <a href="/help/webhooks-overview">webhooks</a> instead.</li>
+  <li><strong>Small pages.</strong> Use <code>limit=100</code> when reading lists; it is five times fewer requests than <code>limit=20</code>.</li>
+  <li><strong>Several workers sharing one client.</strong> All requests made with the same client count against the same limit.</li>
+  <li><strong>Retrying immediately.</strong> A retry loop without waiting makes the problem worse, because rejected requests still count.</li>
+</ul>
+<h2>What a well-behaved client does</h2>
+<pre><code>import time
+import httpx
+
+def get_with_retry(client: httpx.Client, url: str, **kwargs) -&gt; httpx.Response:
+    for _ in range(5):
+        response = client.get(url, **kwargs)
+        if response.status_code != 429:
+            return response
+        time.sleep(int(response.headers.get("Retry-After", "1")))
+    response.raise_for_status()
+    return response</code></pre>
+<p>It also watches <code>X-RateLimit-Remaining</code> and slows down before reaching zero. See <a href="/help/api-rate-limits">API rate limits</a>.</p>
+</article>
+</body>
+</html>

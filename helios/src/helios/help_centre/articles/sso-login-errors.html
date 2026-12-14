@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fix single sign-on errors</title>
+<meta name="helios:category" content="Troubleshooting">
+<meta name="helios:updated" content="2026-05-04">
+<meta name="helios:version" content="2">
+<meta name="description" content="Common SAML and OpenID Connect sign-in errors and how to resolve them.">
+</head>
+<body>
+<article>
+<p>When single sign-on fails, Helios shows an error code on the sign-in page. Find it below.</p>
+<table>
+  <thead><tr><th>Error</th><th>Meaning</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td><code>sso_audience_mismatch</code></td><td>The entity ID in the assertion does not match Helios</td><td>Set the audience to <code>https://&lt;workspace&gt;.helios.example/sso/saml/metadata</code>.</td></tr>
+    <tr><td><code>sso_signature_invalid</code></td><td>The assertion is not signed with the certificate Helios has</td><td>Upload the identity provider's current certificate. Certificates are often rotated once a year.</td></tr>
+    <tr><td><code>sso_clock_skew</code></td><td>The assertion is too old or from the future</td><td>Check the identity provider's server clock. Helios allows 3 minutes of difference.</td></tr>
+    <tr><td><code>sso_no_email</code></td><td>The assertion has no <code>email</code> attribute</td><td>Map the user's email to the <code>email</code> attribute.</td></tr>
+    <tr><td><code>sso_user_not_allowed</code></td><td>The person is not an agent and automatic creation is off</td><td>Invite them, or turn on <strong>Create agents on first sign-in</strong>.</td></tr>
+  </tbody>
+</table>
+<h2>Locked out completely?</h2>
+<p>The workspace owner can always sign in at <code>https://&lt;workspace&gt;.helios.example/login?password=1</code> with their password and two-step verification, then fix or switch off SSO.</p>
+</article>
+</body>
+</html>

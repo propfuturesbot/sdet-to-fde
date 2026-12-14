@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How billable tickets are counted</title>
+<meta name="helios:category" content="Billing and plans">
+<meta name="helios:updated" content="2026-06-18">
+<meta name="helios:version" content="2">
+<meta name="description" content="Which tickets count towards your plan, and how days are counted in your account's time zone.">
+</head>
+<body>
+<article>
+<p>Each plan includes a number of <strong>billable tickets</strong> per month. Tickets above that number are charged as overage on your next invoice.</p>
+<h2>What counts as billable</h2>
+<ul>
+  <li>A ticket is billable once, on the day it is <strong>created</strong>.</li>
+  <li>Tickets created and marked as spam within 24 hours are not billable.</li>
+  <li>Tickets created by your own agents (for example, internal requests) are billable.</li>
+  <li>Reopening, merging or updating a ticket does not make it billable again.</li>
+</ul>
+<h2>Days follow your account's time zone</h2>
+<p>The billing system counts billable tickets per account <strong>per day</strong>, and a day runs from midnight to midnight in the account's time zone, not in UTC. A ticket created at 23:30 UTC on 31 March belongs to 1 April for an account in <code>Europe/Berlin</code>, and so to April's usage.</p>
+<aside class="note"><p>Ticket timestamps in the API are always UTC. If you build your own usage report from the API, convert <code>created_at</code> to the account's time zone before grouping by day, or your daily totals will not match your invoice.</p></aside>
+<h2>Overage prices</h2>
+<table>
+  <thead><tr><th>Plan</th><th>Included per month</th><th>Each extra ticket</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td>1,000</td><td>$0.04</td></tr>
+    <tr><td>Team</td><td>10,000</td><td>$0.04</td></tr>
+    <tr><td>Business</td><td>50,000</td><td>$0.03</td></tr>
+  </tbody>
+</table>
+<p>Overage charges are not refundable.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify webhook signatures</title>
+<meta name="helios:category" content="Integrations and API">
+<meta name="helios:updated" content="2026-04-02">
+<meta name="helios:version" content="2">
+<meta name="description" content="Check the X-Helios-Signature header so you only accept webhooks that really come from Helios.">
+</head>
+<body>
+<article>
+<p>Every webhook request carries an <code>X-Helios-Signature</code> header. Verify it before you trust the body.</p>
+<h2>Header format</h2>
+<pre><code>X-Helios-Signature: t=1775126467,v1=5d1c0a9f0e...</code></pre>
+<ul>
+  <li><code>t</code>: the Unix time (seconds) when Helios signed the request.</li>
+  <li><code>v1</code>: a hex-encoded HMAC-SHA256 of the string <code>&lt;t&gt;.&lt;raw body&gt;</code>, keyed with your webhook's secret.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+  <li>Read the <strong>raw</strong> request body as bytes, before any JSON parsing. Re-serialising the JSON changes the bytes and breaks the signature.</li>
+  <li>Build the signed payload: the value of <code>t</code>, a full stop, then the raw body.</li>
+  <li>Compute HMAC-SHA256 with your secret and compare it with <code>v1</code> using a constant-time comparison.</li>
+  <li>Reject the request if <code>t</code> is more than <strong>5 minutes</strong> away from your server's clock, to stop replayed requests.</li>
+</ol>
+<h2>Python</h2>
+<pre><code>import hashlib
+import hmac
+import time
+
+
+def verify(raw_body: bytes, header: str, secret: str, tolerance: int = 300) -&gt; bool:
+    parts = dict(item.split("=", 1) for item in header.split(","))
+    timestamp, signature = parts["t"], parts["v1"]
+    if abs(time.time() - int(timestamp)) &gt; tolerance:
+        return False
+    signed = timestamp.encode() + b"." + raw_body
+    expected = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature)</code></pre>
+<h2>Node.js</h2>
+<pre><code>const crypto = require("node:crypto");
+
+function verify(rawBody, header, secret, tolerance = 300) {
+  const parts = Object.fromEntries(header.split(",").map((p) =&gt; p.split("=")));
+  if (Math.abs(Date.now() / 1000 - Number(parts.t)) &gt; tolerance) return false;
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(`${parts.t}.${rawBody}`)
+    .digest("hex");
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));
+}</code></pre>
+<aside class="note warning"><p>Answer <code>401</code> to requests with a bad signature. Do not answer <code>2xx</code>: that would tell an attacker their request was accepted.</p></aside>
+</article>
+</body>
+</html>

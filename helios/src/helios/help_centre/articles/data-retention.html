@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data retention</title>
+<meta name="helios:category" content="Data retention and privacy">
+<meta name="helios:updated" content="2026-05-01">
+<meta name="helios:version" content="4">
+<meta name="description" content="How long Helios keeps tickets, attachments, audit logs and backups.">
+</head>
+<body>
+<article>
+<p>You control most of your data's lifetime. These are the defaults and the fixed limits.</p>
+<h2>Tickets and attachments</h2>
+<ul>
+  <li>Tickets are kept for as long as your workspace is active, unless you delete them or set up an <strong>automatic deletion rule</strong>.</li>
+  <li>Deleted tickets go to <strong>Trash</strong> and are permanently removed after 30 days. An administrator can empty Trash sooner.</li>
+  <li>Attachments follow the ticket they belong to. The largest attachment Helios accepts is 25 MB.</li>
+</ul>
+<h3>Automatic deletion rules</h3>
+<p>Administrators can delete closed tickets automatically after a chosen period, from 30 days to 7 years, under <strong>Settings &rarr; Data &rarr; Retention</strong>. Rules run once a day and send matching tickets to Trash.</p>
+<h2>Audit log</h2>
+<table>
+  <thead><tr><th>Plan</th><th>Audit log history</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td>30 days</td></tr>
+    <tr><td>Team</td><td>90 days</td></tr>
+    <tr><td>Business</td><td>1 year</td></tr>
+  </tbody>
+</table>
+<h2>After you cancel</h2>
+<p>The workspace is read-only for 30 days after the paid period ends, and then deleted from production systems within a further 30 days, so no later than 60 days after the subscription ends.</p>
+<h2>Backups</h2>
+<p>We take encrypted backups daily and keep each one for <strong>35 days</strong>. Deleted data disappears from backups when the last backup that contains it expires. We do not restore individual tickets from backups.</p>
+</article>
+</body>
+</html>

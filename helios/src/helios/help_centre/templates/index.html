@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>How can we help?</h1>
+<p class="lede">Guides and answers for setting up Helios, managing your account and plan, and connecting it to your other tools.</p>
+<div class="categories">
+{% for name, blurb, articles in categories %}
+  <section class="category" id="{{ name|lower|replace(' ', '-') }}">
+    <h2>{{ name }}</h2>
+    <p>{{ blurb }}</p>
+    <ul>
+    {% for article in articles %}
+      <li><a href="/help/{{ article.slug }}">{{ article.title }}</a></li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+</div>
+<section class="documents" id="documents">
+  <h2>Policies and documents</h2>
+  <p>Our pricing, policies and commitments as PDF documents.</p>
+  <ul class="doc-list">
+  {% for doc in documents %}
+    <li><a href="/help/files/{{ doc.name }}.pdf"><strong>{{ doc.title }}</strong><span>{{ doc.blurb }} PDF</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}

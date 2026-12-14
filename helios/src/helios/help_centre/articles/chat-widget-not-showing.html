@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The chat widget does not appear</title>
+<meta name="helios:category" content="Troubleshooting">
+<meta name="helios:updated" content="2026-08-05">
+<meta name="helios:version" content="1">
+<meta name="description" content="Checks to run when the Helios chat widget is missing from your website.">
+</head>
+<body>
+<article>
+<ul>
+  <li><strong>Plan</strong>: the chat channel is part of Team and Business. On Starter the script loads but shows nothing.</li>
+  <li><strong>Region</strong>: <code>data-region</code> in the script tag must match your workspace. A workspace in <code>eu</code> with <code>data-region="us"</code> gets no widget.</li>
+  <li><strong>Page rules</strong>: if you limited the widget to certain URLs, check that the current page matches.</li>
+  <li><strong>Business hours</strong>: outside business hours the widget may be set to show a contact form instead.</li>
+  <li><strong>Content Security Policy</strong>: if your site sends a CSP header, allow <code>https://widget.helios.example</code> in <code>script-src</code> and <code>connect-src</code>.</li>
+  <li><strong>Ad blockers</strong>: some browser extensions hide chat widgets. Try a private window without extensions.</li>
+</ul>
+<p>Open your browser's developer console. Messages from the widget start with <code>[helios-chat]</code> and usually name the problem.</p>
+</article>
+</body>
+</html>
