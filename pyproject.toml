@@ -5,7 +5,7 @@ description = "From SDET to Forward Deployed Engineer: the course code"
 requires-python = ">=3.12,<3.13"
 
 [tool.uv.workspace]
-members = ["helios", "testkit"]
+members = ["helios", "testkit", "llmkit"]
 
 [dependency-groups]
 dev = [
@@ -20,6 +20,9 @@ dev = [
   "pandera>=0.36.0",
   "pg8000>=1.31.8",
   "rich>=15.0.0",
+  "streamlit>=1.68.0",
+  "langgraph>=1.3.3",
+  "mcp>=2.3.0",
 ]
 
 [tool.ruff]
