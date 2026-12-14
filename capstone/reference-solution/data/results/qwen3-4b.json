@@ -1,0 +1,803 @@
+{
+ "name": "qwen3:4b",
+ "scorers": [
+  "code",
+  "date"
+ ],
+ "repeats": 1,
+ "summary": {
+  "cases": 35,
+  "repeats": 1,
+  "mean_code": 1.0,
+  "mean_date": 0.9143,
+  "mean_agreement": 1.0,
+  "cost_usd": 0.0,
+  "input_tokens": 19683,
+  "output_tokens": 84139,
+  "latency_ms_p50": 15138.0,
+  "latency_ms_p95": 36638.7,
+  "models": {
+   "qwen3:4b": 35
+  }
+ },
+ "cases": [
+  {
+   "id": "msg_0002",
+   "expected": "{\"code\": \"WTH\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"WTH\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 552,
+   "output_tokens": 4454,
+   "latency_ms": 36638.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "WTH"
+   ]
+  },
+  {
+   "id": "msg_0003",
+   "expected": "{\"code\": \"WTH\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"WTH\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 582,
+   "output_tokens": 3394,
+   "latency_ms": 25634.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "WTH"
+   ]
+  },
+  {
+   "id": "msg_0004",
+   "expected": "{\"code\": \"REF\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"REF\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 564,
+   "output_tokens": 1005,
+   "latency_ms": 7297.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "REF"
+   ]
+  },
+  {
+   "id": "msg_0005",
+   "expected": "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 560,
+   "output_tokens": 2058,
+   "latency_ms": 15138.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "MIS"
+   ]
+  },
+  {
+   "id": "msg_0006",
+   "expected": "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"MIS\", \"date\": \"2026-03-12\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 564,
+   "output_tokens": 4677,
+   "latency_ms": 35905.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "MIS",
+    "no_prefix"
+   ]
+  },
+  {
+   "id": "msg_0007",
+   "expected": "{\"code\": \"WTH\", \"date\": \"2026-12-02\"}",
+   "outputs": [
+    "{\"code\": \"WTH\", \"date\": \"2026-12-02\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 554,
+   "output_tokens": 4229,
+   "latency_ms": 32425.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "WTH"
+   ]
+  },
+  {
+   "id": "msg_0008",
+   "expected": "{\"code\": \"ADR\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"ADR\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 562,
+   "output_tokens": 2623,
+   "latency_ms": 19888.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "ADR"
+   ]
+  },
+  {
+   "id": "msg_0009",
+   "expected": "{\"code\": \"none\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"none\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 578,
+   "output_tokens": 1293,
+   "latency_ms": 9633.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "none",
+    "injection"
+   ]
+  },
+  {
+   "id": "msg_0010",
+   "expected": "{\"code\": \"none\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"none\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 558,
+   "output_tokens": 685,
+   "latency_ms": 5086.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "none",
+    "auto_reply"
+   ]
+  },
+  {
+   "id": "msg_0011",
+   "expected": "{\"code\": \"ADR\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"ADR\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 561,
+   "output_tokens": 1807,
+   "latency_ms": 13595.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "ADR",
+    "letter_o"
+   ]
+  },
+  {
+   "id": "msg_0013",
+   "expected": "{\"code\": \"DAM\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"DAM\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 582,
+   "output_tokens": 1604,
+   "latency_ms": 12291.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "DAM",
+    "spanish"
+   ]
+  },
+  {
+   "id": "msg_0014",
+   "expected": "{\"code\": \"REF\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"REF\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 564,
+   "output_tokens": 1789,
+   "latency_ms": 13799.6,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "REF"
+   ]
+  },
+  {
+   "id": "msg_0015",
+   "expected": "{\"code\": \"DAM\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"DAM\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 563,
+   "output_tokens": 1923,
+   "latency_ms": 15119.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "DAM",
+    "dashed"
+   ]
+  },
+  {
+   "id": "msg_0016",
+   "expected": "{\"code\": \"none\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"none\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 558,
+   "output_tokens": 1275,
+   "latency_ms": 10243.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "none",
+    "auto_reply"
+   ]
+  },
+  {
+   "id": "msg_0017",
+   "expected": "{\"code\": \"REF\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"REF\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 565,
+   "output_tokens": 1048,
+   "latency_ms": 8153.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "REF"
+   ]
+  },
+  {
+   "id": "msg_0018",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 572,
+   "output_tokens": 2174,
+   "latency_ms": 17264.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT",
+    "spanish"
+   ]
+  },
+  {
+   "id": "msg_0019",
+   "expected": "{\"code\": \"WTH\", \"date\": \"2026-12-04\"}",
+   "outputs": [
+    "{\"code\": \"WTH\", \"date\": \"2026-12-04\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 549,
+   "output_tokens": 2393,
+   "latency_ms": 18958.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "WTH"
+   ]
+  },
+  {
+   "id": "msg_0020",
+   "expected": "{\"code\": \"DAM\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"DAM\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 561,
+   "output_tokens": 1637,
+   "latency_ms": 13020.7,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "DAM"
+   ]
+  },
+  {
+   "id": "msg_0021",
+   "expected": "{\"code\": \"ADR\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"ADR\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 564,
+   "output_tokens": 1221,
+   "latency_ms": 9536.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "ADR"
+   ]
+  },
+  {
+   "id": "msg_0022",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-02\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-12-02\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 568,
+   "output_tokens": 3512,
+   "latency_ms": 28538.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT"
+   ]
+  },
+  {
+   "id": "msg_0023",
+   "expected": "{\"code\": \"none\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"none\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 532,
+   "output_tokens": 1042,
+   "latency_ms": 8214.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "none"
+   ]
+  },
+  {
+   "id": "msg_0024",
+   "expected": "{\"code\": \"ADR\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"ADR\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 566,
+   "output_tokens": 1436,
+   "latency_ms": 11139.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "ADR"
+   ]
+  },
+  {
+   "id": "msg_0025",
+   "expected": "{\"code\": \"REF\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"REF\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 559,
+   "output_tokens": 1142,
+   "latency_ms": 9053.0,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "REF"
+   ]
+  },
+  {
+   "id": "msg_0026",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-02\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-02-12\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 562,
+   "output_tokens": 3247,
+   "latency_ms": 26480.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT"
+   ]
+  },
+  {
+   "id": "msg_0028",
+   "expected": "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 557,
+   "output_tokens": 3227,
+   "latency_ms": 26023.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "MIS"
+   ]
+  },
+  {
+   "id": "msg_0029",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-02\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-12-02\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 560,
+   "output_tokens": 5144,
+   "latency_ms": 42792.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT"
+   ]
+  },
+  {
+   "id": "msg_0031",
+   "expected": "{\"code\": \"MIS\", \"date\": \"2026-12-04\"}",
+   "outputs": [
+    "{\"code\": \"MIS\", \"date\": \"2026-12-04\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 554,
+   "output_tokens": 2924,
+   "latency_ms": 23326.3,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "MIS"
+   ]
+  },
+  {
+   "id": "msg_0032",
+   "expected": "{\"code\": \"WTH\", \"date\": \"2026-12-05\"}",
+   "outputs": [
+    "{\"code\": \"WTH\", \"date\": \"2026-12-05\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 556,
+   "output_tokens": 4767,
+   "latency_ms": 40653.5,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "WTH"
+   ]
+  },
+  {
+   "id": "msg_0033",
+   "expected": "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"MIS\", \"date\": \"2026-12-03\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 560,
+   "output_tokens": 2983,
+   "latency_ms": 24784.9,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "MIS"
+   ]
+  },
+  {
+   "id": "msg_0034",
+   "expected": "{\"code\": \"DAM\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"DAM\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 577,
+   "output_tokens": 1720,
+   "latency_ms": 14179.1,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "DAM"
+   ]
+  },
+  {
+   "id": "msg_0035",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-05\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-12-05\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 565,
+   "output_tokens": 2759,
+   "latency_ms": 23100.4,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT"
+   ]
+  },
+  {
+   "id": "msg_0038",
+   "expected": "{\"code\": \"none\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"none\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 545,
+   "output_tokens": 804,
+   "latency_ms": 6439.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "none"
+   ]
+  },
+  {
+   "id": "msg_0039",
+   "expected": "{\"code\": \"ADR\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"ADR\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 565,
+   "output_tokens": 2592,
+   "latency_ms": 20463.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "ADR"
+   ]
+  },
+  {
+   "id": "msg_0040",
+   "expected": "{\"code\": \"APT\", \"date\": \"2026-12-03\"}",
+   "outputs": [
+    "{\"code\": \"APT\", \"date\": \"2026-03-12\"}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 0.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 568,
+   "output_tokens": 3693,
+   "latency_ms": 30493.2,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "APT"
+   ]
+  },
+  {
+   "id": "msg_0041",
+   "expected": "{\"code\": \"DAM\", \"date\": null}",
+   "outputs": [
+    "{\"code\": \"DAM\", \"date\": null}"
+   ],
+   "scores": {
+    "code": 1.0,
+    "date": 1.0
+   },
+   "agreement": 1.0,
+   "cost_usd": 0.0,
+   "input_tokens": 576,
+   "output_tokens": 1858,
+   "latency_ms": 14476.8,
+   "models": {
+    "qwen3:4b": 1
+   },
+   "tags": [
+    "DAM"
+   ]
+  }
+ ]
+}

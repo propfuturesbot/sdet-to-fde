@@ -1,0 +1,8 @@
+code,meaning,customer_contact,owner,notes
+WX,Weather delay,no,linehaul dispatch,Tell the customer only if the delay is longer than one business day
+DMG,Freight damaged,yes,claims,Photos required; never say who caused it
+REF,Refused by consignee,yes,customer service,Shipper decides: return / reroute / dispose within 5 business days
+ADR,Address or access problem,yes,customer service,Get a corrected address or a liftgate request
+APT,Missed delivery appointment,yes,terminal,Rebook and confirm the new date
+MIS,Misrouted to the wrong terminal,no,linehaul dispatch,Internal; reroute on the next linehaul
+SHT,Short shipment (pieces missing),yes,claims,Retired 2025: now recorded as DMG with a note
