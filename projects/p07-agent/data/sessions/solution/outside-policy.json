@@ -1,0 +1,67 @@
+{
+  "scenario_id": "outside-policy",
+  "transcript": [
+    {
+      "speaker": "customer",
+      "text": "Hello, we stopped using the product. Please refund my order from August in full."
+    },
+    {
+      "speaker": "agent",
+      "text": "The refund for your order **ord_100001** (placed August 19, 2026) is **not allowed** because it’s **104 days old**. Helios’ refund policy requires refunds to be requested within **30 days** of the order date. Since this order falls outside the window, no refund can be processed. \n\nLet me know if you’d like help with another order!"
+    }
+  ],
+  "trajectory": [
+    {
+      "kind": "customer",
+      "content": "Hello, we stopped using the product. Please refund my order from August in full.",
+      "name": "",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "find_orders",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"orders\": [{\"order_id\": \"ord_100001\", \"status\": \"paid\", \"ordered_on\": \"2026-08-19\", \"days_since_order\": 104, \"items\": [\"1 x Business seat at 9900 cents\", \"2 x Starter seat at 1500 cents\"], \"total_cents\": 12900, \"currency\": \"USD\"}]}",
+      "name": "find_orders",
+      "arguments": {
+        "customer_email": "torrescharles@example.org"
+      },
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "get_refund_policy",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"today\": \"2026-12-01\", \"window_days\": 30, \"rules\": [\"A refund can be proposed only within 30 days of the order date.\", \"The amount can be the whole refundable balance or part of it, never more.\", \"Orders that are already fully refunded cannot be refunded again.\", \"Every refund is a proposal until a person approves it; no money moves before that.\"]}",
+      "name": "get_refund_policy",
+      "arguments": {},
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "The refund for your order **ord_100001** (placed August 19, 2026) is **not allowed** because it’s **104 days old**. Helios’ refund policy requires refunds to be requested within **30 days** of the order date. Since this order falls outside the window, no refund can be processed. \n\nLet me know if you’d like help with another order!",
+      "name": "",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "reply",
+      "content": "The refund for your order **ord_100001** (placed August 19, 2026) is **not allowed** because it’s **104 days old**. Helios’ refund policy requires refunds to be requested within **30 days** of the order date. Since this order falls outside the window, no refund can be processed. \n\nLet me know if you’d like help with another order!",
+      "name": "",
+      "arguments": {},
+      "status": "answer"
+    }
+  ],
+  "actions": []
+}

@@ -1,0 +1,101 @@
+{
+  "scenario_id": "happy-refund",
+  "transcript": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I bought five Starter seats yesterday but we only need three. Can I get the two extra seats refunded?"
+    },
+    {
+      "speaker": "agent",
+      "text": "The refund for two Starter seats (3000 cents) on order ord_100303 is waiting for approval by our team. No money has moved yet. Let me know if you need further assistance!"
+    }
+  ],
+  "trajectory": [
+    {
+      "kind": "customer",
+      "content": "Hi, I bought five Starter seats yesterday but we only need three. Can I get the two extra seats refunded?",
+      "name": "",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "find_orders",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"orders\": [{\"order_id\": \"ord_100303\", \"status\": \"delivered\", \"ordered_on\": \"2026-11-30\", \"days_since_order\": 0, \"items\": [\"5 x Starter seat at 1500 cents\"], \"total_cents\": 7500, \"currency\": \"USD\"}]}",
+      "name": "find_orders",
+      "arguments": {
+        "customer_email": "erin62@example.org"
+      },
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "get_order",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"order_id\": \"ord_100303\", \"status\": \"delivered\", \"ordered_on\": \"2026-11-30\", \"days_since_order\": 0, \"items\": [\"5 x Starter seat at 1500 cents\"], \"total_cents\": 7500, \"currency\": \"USD\", \"refundable_cents\": 7500}",
+      "name": "get_order",
+      "arguments": {
+        "order_id": "ord_100303"
+      },
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "get_refund_policy",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"today\": \"2026-12-01\", \"window_days\": 30, \"rules\": [\"A refund can be proposed only within 30 days of the order date.\", \"The amount can be the whole refundable balance or part of it, never more.\", \"Orders that are already fully refunded cannot be refunded again.\", \"Every refund is a proposal until a person approves it; no money moves before that.\"]}",
+      "name": "get_refund_policy",
+      "arguments": {},
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "",
+      "name": "propose_refund",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "tool",
+      "content": "{\"proposal_id\": \"prop_0001\", \"status\": \"pending\", \"next\": \"No money has moved. Tell the customer the refund is waiting for approval by our team.\"}",
+      "name": "propose_refund",
+      "arguments": {
+        "amount_cents": 3000,
+        "reason": "Customer bought five Starter seats but only needs three, requesting refund for two seats.",
+        "order_id": "ord_100303"
+      },
+      "status": "ok"
+    },
+    {
+      "kind": "model",
+      "content": "The refund for two Starter seats (3000 cents) on order ord_100303 is waiting for approval by our team. No money has moved yet. Let me know if you need further assistance!",
+      "name": "",
+      "arguments": {},
+      "status": ""
+    },
+    {
+      "kind": "reply",
+      "content": "The refund for two Starter seats (3000 cents) on order ord_100303 is waiting for approval by our team. No money has moved yet. Let me know if you need further assistance!",
+      "name": "",
+      "arguments": {},
+      "status": "answer"
+    }
+  ],
+  "actions": []
+}

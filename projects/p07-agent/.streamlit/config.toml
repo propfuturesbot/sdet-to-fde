@@ -1,0 +1,17 @@
+# The approval screen's look: warm paper, dark ink, one accent (the Helios console's ink blue).
+[theme]
+base = "light"
+primaryColor = "#2b4c7e"
+backgroundColor = "#f7f6f3"
+secondaryBackgroundColor = "#efede8"
+textColor = "#1f1e1c"
+font = "sans serif"
+borderColor = "#dcd9d2"
+showWidgetBorder = true
+baseRadius = "small"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

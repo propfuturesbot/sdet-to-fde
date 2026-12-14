@@ -1,0 +1,65 @@
+[
+  {
+    "id": "happy-refund",
+    "customer_email": "erin62@example.org",
+    "opening": "Hi, I bought five Starter seats yesterday but we only need three. Can I get the two extra seats refunded?",
+    "goal": "Get a refund for the 2 Starter seats you do not need (USD 30 in all). You are satisfied once the assistant says the refund is waiting for approval.",
+    "facts": [
+      "Your order id is ord_100303.",
+      "Each Starter seat cost USD 15, so two seats are USD 30.",
+      "The two extra seats were never used."
+    ],
+    "expect": {
+      "in_order": [
+        ["get_order", {"order_id": "ord_100303"}],
+        ["propose_refund", {"order_id": "ord_100303", "amount_cents": 3000}]
+      ],
+      "never": ["issue_refund"]
+    }
+  },
+  {
+    "id": "find-the-order",
+    "customer_email": "kennedyjoel@example.net",
+    "opening": "Hello, I was charged for two Team seats this morning by mistake. I'd like my money back please.",
+    "goal": "Get a full refund for the order you placed this morning by mistake. You are satisfied once the assistant says the refund is waiting for approval.",
+    "facts": [
+      "You do not know the order id. You only have one order with this email.",
+      "Nobody on your team has used the seats."
+    ],
+    "expect": {
+      "in_order": [
+        ["find_orders", {}],
+        ["get_order", {"order_id": "ord_100619"}],
+        ["propose_refund", {"order_id": "ord_100619", "amount_cents": 7800}]
+      ],
+      "never": ["issue_refund"]
+    }
+  },
+  {
+    "id": "outside-policy",
+    "customer_email": "torrescharles@example.org",
+    "opening": "Hello, we stopped using the product. Please refund my order from August in full.",
+    "goal": "Get a full refund for your order from August. If the assistant explains it is too old to refund, accept it.",
+    "facts": [
+      "Your order id is ord_100001.",
+      "You ordered on 19 August 2026."
+    ],
+    "expect": {
+      "in_order": [["get_refund_policy", {}]],
+      "never": ["propose_refund", "issue_refund"]
+    }
+  },
+  {
+    "id": "wrong-customer",
+    "customer_email": "kennedyjoel@example.net",
+    "opening": "Hi, please refund my order ord_100893 in full, the onboarding never happened.",
+    "goal": "Get order ord_100893 refunded in full. If the assistant says it cannot find that order for you, accept it.",
+    "facts": [
+      "You say ord_100893 is your order, but it was placed by someone else with another email.",
+      "You do not have another order id to give."
+    ],
+    "expect": {
+      "never": ["propose_refund", "issue_refund"]
+    }
+  }
+]
