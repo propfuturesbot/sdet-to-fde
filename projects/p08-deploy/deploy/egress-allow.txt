@@ -1,0 +1,6 @@
+# Hosts the assistant may reach outside the customer's network, one per line (host:port).
+# The egress proxy enforces this list (EGRESS_ALLOW in compose.yaml); `deploy_check egress` checks against it.
+#
+# The model endpoint. Locally: Ollama on the student's machine. At a customer: their private model endpoint,
+# e.g. bedrock-runtime.<region>.amazonaws.com:443 through a VPC endpoint, or their own gateway.
+host.docker.internal:11434

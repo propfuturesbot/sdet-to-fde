@@ -1,0 +1,8 @@
+[
+  {"action": "logs:CreateLogStream", "resource": "arn:aws:logs:us-east-1:123456789012:log-group:/helios/assistant:log-stream:*"},
+  {"action": "logs:PutLogEvents", "resource": "arn:aws:logs:us-east-1:123456789012:log-group:/helios/assistant:log-stream:*"},
+  {"action": "s3:GetObject", "resource": "arn:aws:s3:::helios-assistant-docs/articles/*"},
+  {"action": "s3:GetObject", "resource": "arn:aws:s3:::helios-assistant-docs/files/*"},
+  {"action": "s3:GetObject", "resource": "arn:aws:s3:::helios-assistant-docs/internal/*"},
+  {"action": "s3:ListBucket", "resource": "arn:aws:s3:::helios-assistant-docs"}
+]

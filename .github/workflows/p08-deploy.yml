@@ -1,0 +1,124 @@
+# Project 8: build, scan, push and deploy the knowledge assistant, with smoke tests and automatic rollback
+# (lesson 8.20). It runs ONLY when started by hand (Actions > "p08 deploy" > Run workflow) and needs no secret:
+# the "customer environment" is the project's Compose stack started on the runner, and pushing to GHCR (off by
+# default) uses the built-in GITHUB_TOKEN. To deploy to a real customer, replace the Deploy step's runner with
+# theirs and keep everything else: see projects/p08-deploy/README.md, "The pipeline".
+name: p08 deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      tree:
+        description: "Which tree to ship (the starter shows the checks catching its seeded bugs)"
+        type: choice
+        options: [solution, starter]
+        default: solution
+      push:
+        description: "Push the image to ghcr.io/<owner>/helios-assistant"
+        type: boolean
+        default: false
+      last_good:
+        description: "Optional: a tag already in GHCR to deploy first, so a failed deploy has something to roll back to"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p08-deploy
+  cancel-in-progress: false # never stop a deploy half way
+
+env:
+  IMAGE: helios-assistant
+  COMPOSE: docker compose -p p08-customer -f projects/p08-deploy/deploy/compose.yaml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --frozen
+      - name: Tag (the commit, never "latest")
+        id: tag
+        run: echo "tag=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: >
+          docker build -f projects/p08-deploy/${{ inputs.tree }}/Dockerfile
+          --build-arg APP_VERSION=${{ steps.tag.outputs.tag }} -t "$IMAGE:${{ steps.tag.outputs.tag }}" .
+      - name: Scan the Dockerfile and the image for secrets
+        run: |
+          uv run python -m deploy_check dockerfile projects/p08-deploy/${{ inputs.tree }}/Dockerfile
+          docker save "$IMAGE:${{ steps.tag.outputs.tag }}" -o image.tar
+          uv run python -m deploy_check image image.tar
+      - name: Scan the image for known vulnerabilities (Trivy, advisory)
+        continue-on-error: true # new CVEs appear daily; read the report, do not block a rollback on it
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.3
+          image --severity CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE:${{ steps.tag.outputs.tag }}"
+      - name: Push to GHCR
+        if: ${{ inputs.push }}
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          ref="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE:${{ steps.tag.outputs.tag }}"
+          docker tag "$IMAGE:${{ steps.tag.outputs.tag }}" "$ref"
+          docker push "$ref"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image
+          path: image.tar
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+      LAST_GOOD: ${{ inputs.last_good }}
+      LLM_API_KEY: local # replay mode needs no model; a real key would come from an environment secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: image
+      - name: Load the image
+        run: docker load -i image.tar
+      - name: Start the customer environment with the last good version
+        run: |
+          if [ -n "$LAST_GOOD" ]; then
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            docker pull "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE:$LAST_GOOD"
+            docker tag "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE:$LAST_GOOD" "$IMAGE:$LAST_GOOD"
+            P08_IMAGE_TAG="$LAST_GOOD" $COMPOSE up -d --wait
+            uv run python -m helios_deploy release deploy "$LAST_GOOD"
+          else
+            P08_IMAGE_TAG="$TAG" $COMPOSE up -d --wait
+          fi
+      - name: Deploy, verify (smoke tests + egress log), roll back automatically on failure
+        run: uv run python -m helios_deploy release deploy "$TAG"
+      - name: Roll back report
+        if: failure()
+        run: |
+          uv run python -m helios_deploy release status
+          $COMPOSE ps
+          $COMPOSE logs --no-color --tail=50 app egress-proxy
+      - name: Stop
+        if: always()
+        run: $COMPOSE down --volumes

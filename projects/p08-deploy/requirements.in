@@ -1,0 +1,14 @@
+# What the image needs at run time (the project 6 assistant, llmkit's own dependencies, the service, boto3).
+# Regenerate requirements.txt, pinned to the versions in uv.lock, from the repo root:
+#   uv export --all-packages --no-hashes --no-emit-workspace --format requirements-txt > constraints.txt
+#   uv pip compile projects/p08-deploy/requirements.in -c constraints.txt --universal \
+#     --python-version 3.12 --generate-hashes --no-annotate -o projects/p08-deploy/requirements.txt
+beautifulsoup4
+boto3
+fastapi
+httpx
+numpy
+pdfplumber
+pydantic
+pydantic-settings
+uvicorn

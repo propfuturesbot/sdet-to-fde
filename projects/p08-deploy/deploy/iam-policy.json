@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListTheDocumentBucket",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${Bucket}"
+    },
+    {
+      "Sid": "ReadTheDocuments",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::${Bucket}/articles/*",
+        "arn:aws:s3:::${Bucket}/files/*",
+        "arn:aws:s3:::${Bucket}/internal/*"
+      ]
+    },
+    {
+      "Sid": "WriteOwnLogStreams",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:${Region}:${AccountId}:log-group:${LogGroup}:log-stream:*"
+    }
+  ]
+}

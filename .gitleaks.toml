@@ -1,0 +1,24 @@
+# gitleaks configuration: the default rules, plus two narrow allow-lists for values that are not secrets.
+# Every entry must name the path AND the shape of the value, so a real key in the same file is still found.
+title = "sdet-to-fde"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Record/replay cassettes: \"key\" is a 24-hex-digit hash of the recorded request, not a credential"
+condition = "AND"
+paths = ['''(^|/)cassettes/([^/]+/)?[^/]+\.jsonl$''']
+regexes = ['''^[0-9a-f]{24}$''']
+
+[[allowlists]]
+description = "The help centre's example Idempotency-Key header: a UUID the client invents, not a credential"
+condition = "AND"
+paths = ['''(^|/)helios/src/helios/help_centre/articles/idempotent-refunds-api\.html$''']
+regexes = ['''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$''']
+
+[[allowlists]]
+description = "The capstone's documented demo keys for the local Quillfield mock (qf_demo_key_not_real_NNNN)"
+condition = "AND"
+paths = ['''(^|/)capstone/''']
+regexes = ['''^qf_demo_key_not_real_\d{4}$''']

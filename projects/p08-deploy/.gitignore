@@ -1,0 +1,4 @@
+# Real secrets and the local release ledger never go into git.
+deploy/.secrets/
+deploy/.env
+.deploy/

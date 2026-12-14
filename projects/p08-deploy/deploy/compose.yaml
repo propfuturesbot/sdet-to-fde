@@ -1,0 +1,119 @@
+# The customer's environment, on your laptop, with the customer's rules enforced (lessons 8.5, 8.13, 8.22).
+#
+#   internal  a private network with no route out (`internal: true`): the app and "their AWS" (moto) live here
+#   egress    the egress proxy's other leg: the ONLY way out, and only to the hosts in EGRESS_ALLOW
+#   edge      the load balancer's other leg: the only way in, published on 127.0.0.1 only
+#
+# Build the image first, from the repo root:
+#   docker build -f projects/p08-deploy/solution/Dockerfile --build-arg APP_VERSION=1.0.0 -t helios-assistant:1.0.0 .
+# Then:
+#   P08_IMAGE_TAG=1.0.0 docker compose -p p08-customer -f projects/p08-deploy/deploy/compose.yaml up -d --wait
+#   uv run python -m deploy_check smoke http://127.0.0.1:8080 --version 1.0.0
+#   docker compose -p p08-customer -f projects/p08-deploy/deploy/compose.yaml down --volumes
+name: p08-customer
+
+x-assistant: &assistant
+  image: helios-assistant:${P08_IMAGE_TAG:-dev}
+  pull_policy: never # images are built and tagged by us; a typo must fail, not pull something else
+  read_only: true # the container cannot change its own code; /tmp is the only writable place
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+x-aws-env: &aws-env
+  # moto plays the customer's AWS. Remove AWS_ENDPOINT_URL and use real credentials for the AWS path:
+  # the code does not change. moto accepts any key; these are not credentials.
+  AWS_ENDPOINT_URL: http://moto:5000
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: moto
+  AWS_SECRET_ACCESS_KEY: moto
+  ASSISTANT_BUCKET: helios-assistant-docs
+  ASSISTANT_LOG_GROUP: /helios/assistant
+
+networks:
+  internal:
+    internal: true
+  egress: {}
+  edge: {}
+
+services:
+  # The customer's AWS (S3 and CloudWatch Logs), reached privately like a VPC endpoint: no proxy, no internet.
+  moto:
+    image: motoserver/moto:5.2.7
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/moto-api/"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot, the deployer's job: create the bucket and log group (moto only) and upload the documents.
+  publish-docs:
+    <<: *assistant
+    command: ["publish", "/docs", "--create"]
+    restart: "no"
+    environment: *aws-env
+    volumes:
+      - ../../../helios/src/helios/help_centre/articles:/docs/articles:ro
+      - ../../../helios/src/helios/help_centre/files:/docs/files:ro
+      - ../../p06-rag/data/internal:/docs/internal:ro
+    networks: [internal]
+    depends_on:
+      moto:
+        condition: service_healthy
+
+  egress-proxy:
+    <<: *assistant
+    command: ["proxy", "--port", "3128"]
+    environment:
+      # Keep in step with egress-allow.txt (the deploy verification reads that file).
+      EGRESS_ALLOW: host.docker.internal:11434
+    networks: [internal, egress]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  app:
+    <<: *assistant
+    command: ["serve"]
+    environment:
+      <<: *aws-env
+      LLM_MODE: ${LLM_MODE:-replay}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      EMBED_URL: ${EMBED_URL:-http://host.docker.internal:11434}
+      LLM_API_KEY_FILE: /run/secrets/llm_api_key
+      # Every outbound HTTP(S) call goes to the proxy; AWS (moto) is reached directly, like a VPC endpoint.
+      HTTP_PROXY: http://egress-proxy:3128
+      HTTPS_PROXY: http://egress-proxy:3128
+      NO_PROXY: moto,localhost,127.0.0.1
+    secrets: [llm_api_key]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/readyz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 20
+    depends_on:
+      publish-docs:
+        condition: service_completed_successfully
+      egress-proxy:
+        condition: service_started
+
+  # The customer's load balancer: the only way in.
+  ingress:
+    <<: *assistant
+    command: ["relay", "--port", "8080", "--to", "app:8080"]
+    networks: [edge, internal]
+    ports:
+      - "127.0.0.1:${P08_PORT:-8080}:8080"
+    depends_on:
+      app:
+        condition: service_healthy
+
+secrets:
+  # Mounted as /run/secrets/llm_api_key: it never enters the image, and `docker inspect` does not show it.
+  # The default file holds the placeholder "local" (Ollama ignores the key). For a real key, write it to a file
+  # outside the repo (or under deploy/.secrets/, which git ignores) and point P08_LLM_KEY_FILE at it.
+  llm_api_key:
+    file: ${P08_LLM_KEY_FILE:-./llm_api_key.example}
