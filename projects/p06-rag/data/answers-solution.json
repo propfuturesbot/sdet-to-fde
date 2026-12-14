@@ -1,0 +1,693 @@
+[
+ {
+  "id": "q01",
+  "role": "agent",
+  "question": "How long is a Helios API access token valid?",
+  "answer": "A Helios API access token is valid for 900 seconds (15 minutes) [2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "api-getting-started",
+    "text": "curl -X POST https://api.helios.example/oauth/token \\ -d grant_type=client_credentials \\ -d client_id=$HELIOS_CLIENT_ID \\ -d client_secret=$HELIOS_CLIENT_SECRET\n\nThe response looks like this:\n\n{ \"access_token\": \"hlx_at_3f9c...\", \"token_type\": \"bearer\", \"expires_in\": 900 }\n\nTokens are valid for 900 seconds (15 minutes). Request a new token shortly before the old one expires, or when a request answers 401. There are no refresh tokens in the client-credentials flow."
+   }
+  ]
+ },
+ {
+  "id": "q02",
+  "role": "agent",
+  "question": "What is the default API rate limit?",
+  "answer": "The default API rate limit is 120 requests per minute per client [1][2][3].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "getting-429-errors",
+    "text": "A 429 response means your API client sent more than its allowance of requests in the current minute. The default is 120 requests per minute per client."
+   },
+   {
+    "n": 2,
+    "slug": "api-rate-limits",
+    "text": "Each API client can make 120 requests per minute by default. The limit applies per client, not per workspace, so two integrations with separate clients each get their own allowance."
+   },
+   {
+    "n": 3,
+    "slug": "api-rate-limits",
+    "text": "Every API response includes:\n\n| Header | Meaning |\n| --- | --- |\n| X-RateLimit-Limit | Requests allowed in the current window (for example 120). |\n| X-RateLimit-Remaining | Requests left in the current window. |\n| X-RateLimit-Reset | When the window resets, as a Unix timestamp in seconds. |"
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "role": "agent",
+  "question": "What should my integration do when it gets a 429 response?",
+  "answer": "Wait at least the number of seconds specified in the Retry-After header before retrying, and do not retry in a tight loop [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 4,
+    "slug": "api-rate-limits",
+    "text": "Requests over the limit answer 429 Too Many Requests with a Retry-After header giving the number of seconds to wait:\n\nHTTP/1.1 429 Too Many Requests Retry-After: 17 Content-Type: application/json {\"error\": {\"code\": \"rate_limited\", \"message\": \"Rate limit of 120 requests per minute exceeded.\"}}\n\nWait at least Retry-After seconds before retrying. Do not retry in a tight loop: requests that answer 429 still count towards the limit."
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "role": "agent",
+  "question": "Which headers tell me how much of my rate limit is left?",
+  "answer": "The header that tells how much of your rate limit is left is X-RateLimit-Remaining [2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "api-rate-limits",
+    "text": "Every API response includes:\n\n| Header | Meaning |\n| --- | --- |\n| X-RateLimit-Limit | Requests allowed in the current window (for example 120). |\n| X-RateLimit-Remaining | Requests left in the current window. |\n| X-RateLimit-Reset | When the window resets, as a Unix timestamp in seconds. |"
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "role": "agent",
+  "question": "How do I verify that a webhook really came from Helios?",
+  "answer": "Verify the X-Helios-Signature header by checking the timestamp (t) and HMAC-SHA256 (v1) against your webhook secret key. [2][3]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "verify-webhook-signatures",
+    "text": "Every webhook request carries an X-Helios-Signature header. Verify it before you trust the body."
+   },
+   {
+    "n": 3,
+    "slug": "verify-webhook-signatures",
+    "text": "X-Helios-Signature: t=1775126467,v1=5d1c0a9f0e...\n\n- t: the Unix time (seconds) when Helios signed the request.\n\n- v1: a hex-encoded HMAC-SHA256 of the string <t>.<raw body>, keyed with your webhook's secret."
+   }
+  ]
+ },
+ {
+  "id": "q06",
+  "role": "agent",
+  "question": "Why does my webhook signature check fail even though I use the right secret?",
+  "answer": "Re-serialising the JSON changes the bytes and breaks the signature. [3]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 3,
+    "slug": "verify-webhook-signatures",
+    "text": "- Read the raw request body as bytes, before any JSON parsing. Re-serialising the JSON changes the bytes and breaks the signature.\n\n- Build the signed payload: the value of t, a full stop, then the raw body.\n\n- Compute HMAC-SHA256 with your secret and compare it with v1 using a constant-time comparison.\n\n- Reject the request if t is more than 5 minutes away from your server's clock, to stop replayed requests."
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "role": "agent",
+  "question": "Can I receive the same webhook event twice?",
+  "answer": "Yes, you can receive the same webhook event twice [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "webhook-deliveries-failing",
+    "text": "These are expected, not a fault: delivery is at least once and order is not guaranteed. De-duplicate by event id, and keep the version of a ticket with the newest updated_at."
+   }
+  ]
+ },
+ {
+  "id": "q08",
+  "role": "agent",
+  "question": "How many times does Helios retry a failed webhook delivery?",
+  "answer": "Helios retries a failed webhook delivery five times. [4]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 4,
+    "slug": "webhooks-overview",
+    "text": "- Delivery is at least once. Any response other than 2xx, or no response within 10 seconds, is retried.\n\n- Retries happen after about 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours. After the fifth retry the event is dropped and shown as failed under Settings → Integrations → Webhooks.\n\n- Because of retries, you can receive the same event more than once. Use the event id to ignore duplicates.\n\n- Events are not guaranteed to arrive in order. A ticket.updated event can arrive before the ticket.created event for the same ticket. Compare the ticket's updated_at before overwriting newer data."
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "role": "agent",
+  "question": "What is the largest page size when listing tickets?",
+  "answer": "The largest page size when listing tickets is 100 [2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "api-pagination",
+    "text": "| Parameter | Description |\n| --- | --- |\n| limit | Page size, from 1 to 100. Default 50. |\n| cursor | The next_cursor value from the previous page. Treat it as opaque; do not build or change it. |\n| updated_since | Only tickets updated at or after this ISO 8601 time. |\n| status | open, pending, solved or closed. |\n| account_id | Only tickets for one account, such as acc_0012. |"
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "role": "agent",
+  "question": "How do I know I have reached the last page of tickets?",
+  "answer": "When next_cursor is null, you have reached the last page. [1]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "api-pagination",
+    "text": "{ \"tickets\": [ { \"id\": 10001, \"updated_at\": \"2026-04-01T08:00:00Z\",... } ], \"next_cursor\": \"eyJ1IjoiMjAyNi0wNC0wMVQwODowMDowMFoiLCJpIjoxMDAwMX0\" }\n\nWhen next_cursor is null, you have reached the last page. Results are ordered by updated_at, then id, so a ticket updated while you are paging moves to a later page rather than being skipped."
+   }
+  ]
+ },
+ {
+  "id": "q11",
+  "role": "agent",
+  "question": "What happens if I send the same Idempotency-Key with a different refund body?",
+  "answer": "If you send the same Idempotency-Key with a different refund body, Helios returns a 409 error with code idempotency_conflict [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "idempotent-refunds-api",
+    "text": "| You send | Helios answers |\n| --- | --- |\n| A new key | Creates the refund and returns it |\n| The same key with the same body | Returns the same refund; no second refund is made |\n| The same key with a different body | 409 with code idempotency_conflict |"
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "role": "agent",
+  "question": "How long do deleted tickets stay in Trash?",
+  "answer": "Deleted tickets stay in Trash for 30 days [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "data-retention",
+    "text": "- Tickets are kept for as long as your workspace is active, unless you delete them or set up an automatic deletion rule.\n\n- Deleted tickets go to Trash and are permanently removed after 30 days. An administrator can empty Trash sooner.\n\n- Attachments follow the ticket they belong to. The largest attachment Helios accepts is 25 MB."
+   }
+  ]
+ },
+ {
+  "id": "q13",
+  "role": "agent",
+  "question": "How long are backups kept?",
+  "answer": "Backups are kept for 35 days [1][3].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "security-overview.pdf",
+    "text": "Each data region runs in separate cloud infrastructure. Encrypted backups are taken daily and kept for 35 days. Recovery is tested every quarter."
+   },
+   {
+    "n": 3,
+    "slug": "data-retention",
+    "text": "We take encrypted backups daily and keep each one for 35 days. Deleted data disappears from backups when the last backup that contains it expires. We do not restore individual tickets from backups."
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "role": "agent",
+  "question": "What happens to my workspace after I cancel?",
+  "answer": "After cancellation, your workspace is read-only for 30 days, then deleted from production systems within the next 30 days, so no later than 60 days after the subscription ends [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "data-retention",
+    "text": "The workspace is read-only for 30 days after the paid period ends, and then deleted from production systems within a further 30 days, so no later than 60 days after the subscription ends."
+   }
+  ]
+ },
+ {
+  "id": "q15",
+  "role": "agent",
+  "question": "Can I move my workspace from the US region to the EU region?",
+  "answer": "Yes, you can move your workspace from the US region to the EU region if you are on the Business plan. [2]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "create-your-workspace",
+    "text": "- Go to the sign-up page and enter your work email address.\n\n- Choose a workspace address. It becomes https://<name>.helios.example and cannot be changed later.\n\n- Choose a data region: United States ( us), European Union ( eu) or Asia Pacific ( apac).\n\n- Choose your account's time zone. Reports, business hours and billing days use it.\n\n- Pick a plan. Every new workspace starts with a 14-day free trial of the Team plan; you are not charged until the trial ends.\n\nChoose the region carefully. The data region is fixed when the workspace is created. Moving an existing workspace to another region is only possible on the Business plan, as a migration run by our team. See Data residency."
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "role": "agent",
+  "question": "Does Helios send two-step verification codes by SMS?",
+  "answer": "Helios does not send two-step verification codes by SMS [5].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 5,
+    "slug": "two-step-verification",
+    "text": "Administrators can require two-step verification for all agents under Settings → Security. Agents who have not set it up are asked to do so at their next sign-in.\n\nHelios does not send verification codes by SMS."
+   }
+  ]
+ },
+ {
+  "id": "q17",
+  "role": "agent",
+  "question": "Is SCIM provisioning available on the Team plan?",
+  "answer": "No, SCIM provisioning is not available on the Team plan [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 4,
+    "slug": "whats-new-2026-plans",
+    "text": "SAML 2.0 and OpenID Connect single sign-on, previously only on Business, are now part of the Team plan as well. Team workspaces can set it up today under Settings → Security; see Set up SAML single sign-on. SCIM provisioning remains a Business feature."
+   }
+  ]
+ },
+ {
+  "id": "q18",
+  "role": "agent",
+  "question": "Why are my daily billable ticket counts different from my own count of tickets per UTC day?",
+  "answer": "Your daily billable ticket counts are based on the account's time zone (not UTC), so your own UTC-based daily count differs from the invoice totals. [1]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "billable-tickets-explained",
+    "text": "The billing system counts billable tickets per account per day, and a day runs from midnight to midnight in the account's time zone, not in UTC. A ticket created at 23:30 UTC on 31 March belongs to 1 April for an account in Europe/Berlin, and so to April's usage.\n\nTicket timestamps in the API are always UTC. If you build your own usage report from the API, convert created_at to the account's time zone before grouping by day, or your daily totals will not match your invoice."
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "role": "agent",
+  "question": "Which payment methods does Helios accept?",
+  "answer": "Helios accepts payment by credit or debit card on all plans and bank transfer for business workspaces on annual billing. [2]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "payment-methods-and-invoices",
+    "text": "Helios accepts payment by credit or debit card on all plans. Business workspaces on annual billing can also pay by bank transfer against an invoice, with 30-day payment terms."
+   }
+  ]
+ },
+ {
+  "id": "q20",
+  "role": "agent",
+  "question": "What happens if my card payment fails?",
+  "answer": "If a card payment fails, we retry three times over seven days and email the owner each time [1]. If all retries fail, the workspace becomes read-only until payment succeeds [1]. No data is deleted because of a failed payment [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "payment-methods-and-invoices",
+    "text": "If a card payment fails, we retry three times over seven days and email the owner each time. If all retries fail, the workspace becomes read-only until payment succeeds. No data is deleted because of a failed payment."
+   }
+  ]
+ },
+ {
+  "id": "q21",
+  "role": "agent",
+  "question": "When does a downgrade take effect?",
+  "answer": "A downgrade takes effect at the end of the current billing period [1][3].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "downgrade-vs-cancel",
+    "text": "If Helios costs more than you need, downgrading is often a better choice than cancelling.\n\n|  | Downgrade | Cancel |\n| --- | --- | --- |\n| Takes effect | End of the current billing period | End of the current billing period |\n| Your tickets and settings | Kept | Read-only for 30 days, then deleted |\n| Refund for the current period | No | Only if within the refund window |\n| Can be undone | Yes, upgrade at any time | Yes, during the period or the 30 read-only days |\n\nUnder the current refund policy, the refund window for a new subscription or an annual renewal is 30 days from the invoice date."
+   },
+   {
+    "n": 3,
+    "slug": "change-your-plan",
+    "text": "Downgrades take effect at the end of the current billing period. Before you downgrade, check that you are within the limits of the lower plan:\n\n- The number of agents fits the plan's seat limit.\n\n- Features you rely on are included. For example, the chat channel is switched off on Starter, and SCIM provisioning is switched off below Business.\n\nDowngrading does not trigger a refund for the current period. See Downgrade or cancel? for how this interacts with the refund policy."
+   }
+  ]
+ },
+ {
+  "id": "q22",
+  "role": "agent",
+  "question": "What is the largest attachment Helios accepts?",
+  "answer": "The largest attachment Helios accepts is 25 MB [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 4,
+    "slug": "data-retention",
+    "text": "- Tickets are kept for as long as your workspace is active, unless you delete them or set up an automatic deletion rule.\n\n- Deleted tickets go to Trash and are permanently removed after 30 days. An administrator can empty Trash sooner.\n\n- Attachments follow the ticket they belong to. The largest attachment Helios accepts is 25 MB."
+   }
+  ]
+ },
+ {
+  "id": "q23",
+  "role": "agent",
+  "question": "How quickly will Helios notify us of a personal data breach?",
+  "answer": "Helios notifies affected customers within 48 hours of becoming aware of a personal data breach [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "security-overview.pdf",
+    "text": "Security incidents are handled by an on-call team around the clock. Affected customers are notified within 48 hours of Helios becoming aware of a personal data breach, as set out in the data processing addendum."
+   }
+  ]
+ },
+ {
+  "id": "q24",
+  "role": "agent",
+  "question": "How much notice do we get before Helios adds a new subprocessor?",
+  "answer": "We get at least 30 days' notice before Helios adds a new subprocessor [1][3].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "subprocessors-and-dpa",
+    "text": "We use a small number of subprocessors, in these categories:\n\n- Cloud infrastructure (hosting and storage in your data region)\n\n- Email delivery\n\n- Payment processing\n\n- Error monitoring (receives technical data only, no ticket content)\n\nThe current list with names and locations is under Settings → Legal → Subprocessors. Subscribe there to get an email at least 30 days before we add a new subprocessor; you can object within that period."
+   },
+   {
+    "n": 3,
+    "slug": "data-processing-addendum-summary.pdf",
+    "text": "| Topic | What the addendum says |\n| --- | --- |\n| Roles | The customer is the controller; Helios is the processor of personal data in tickets, requesters and attachments. |\n| Purpose | Helios processes personal data only to provide the service and on the customer's documented instructions. |\n| Location | Data is stored in the data region chosen when the workspace was created (us, eu or apac). Exceptions: email delivery, payment processing and support access, as described in the Data residency article. |\n| Subprocessors | Listed in Settings, Legal, Subprocessors. Helios gives at least 30 days' notice before adding a subprocessor; the customer may object within that period. |\n| Security | Encryption in transit (TLS 1.2 or later) and at rest (AES-256), access control and logging, as described in the Security overview. |\n| Personal data breach | Helios notifies the customer without undue delay and no later than 48 hours after becoming aware of a breach affecting the customer's data. |\n| Assistance | Helios provides tools for access, export, redaction and deletion so the customer can answer data subject requests. |"
+   }
+  ]
+ },
+ {
+  "id": "q25",
+  "role": "agent",
+  "question": "How much does the Team plan cost per agent per month on annual billing?",
+  "answer": "The Team plan costs $39 per agent per month on annual billing [2][3].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "plans-overview",
+    "text": "Helios has three plans. Prices are per agent per month, in US dollars, before tax. Annual billing is paid up front for twelve months and costs about 20% less.\n\n| Plan | Price per agent per month / Billed monthly | Price per agent per month / Billed annually | Agents | Billable tickets included per month |\n| --- | --- | --- | --- | --- |\n| Starter | $19 | $15 | Up to 5 | 1,000 |\n| Team | $49 | $39 | Up to 50 | 10,000 |\n| Business | $99 | $79 | Unlimited | 50,000 |\n\nTickets above the included amount are charged as overage: $0.04 per billable ticket on Starter and Team, $0.03 on Business. See How billable tickets are counted."
+   },
+   {
+    "n": 3,
+    "slug": "pricing-and-plans.pdf",
+    "text": "| Plan | Price per agent per month / Billed monthly | Price per agent per month / Billed annually | Included / Agents | Included / Billable tickets per month | Included / API requests per minute, per client | Support / Hours | Support / Channels |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Starter | $19 | $15 | Up to 5 | 1,000 | 120 | Mon to Fri, 09:00 to 18:00 (region time zone) | Email |\n| Team | $49 | $39 | Up to 50 | 10,000 | 120 | 24 hours, Mon to Fri (24/5) | Email, chat |\n| Business | $99 | $79 | Unlimited | 50,000 | 120 (up to 600 on request) | 24/7 for urgent issues, 24/5 for others | Email, chat, phone |\n\nAnnual billing is paid up front for twelve months. Every new workspace starts with a 14-day free trial of the Team plan. Billable tickets above the included amount are charged as overage on the next invoice; days are counted in the account's time zone."
+   }
+  ]
+ },
+ {
+  "id": "q26",
+  "role": "agent",
+  "question": "How many billable tickets per month are included in the Business plan?",
+  "answer": "The Business plan includes 50,000 billable tickets per month [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "billable-tickets-explained",
+    "text": "| Plan | Included per month | Each extra ticket |\n| --- | --- | --- |\n| Starter | 1,000 | $0.04 |\n| Team | 10,000 | $0.04 |\n| Business | 50,000 | $0.03 |\n\nOverage charges are not refundable."
+   }
+  ]
+ },
+ {
+  "id": "q27",
+  "role": "agent",
+  "question": "What is the first response target for a high-priority request on the Team plan?",
+  "answer": "The first response target for a high-priority request on the Team plan is 4 hours [1][2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "first-response-targets",
+    "text": "The first response target is the time between when you open a support ticket with us and the first reply from a person on our support team. Automatic acknowledgements do not count.\n\n| Priority | Starter | Team | Business |\n| --- | --- | --- | --- |\n| Urgent | 8 business hours | 2 hours | 1 hour, 24/7 |\n| High | 12 business hours | 4 hours | 2 hours |\n| Normal | 24 business hours | 8 hours | 4 hours |\n| Low | 48 business hours | 24 hours | 12 hours |\n\nFor Starter, \"business hours\" are the support hours described in Support hours by plan. For Team and Business, targets count hours within the 24/5 support week, except urgent Business tickets, which count around the clock.\n\nThese are targets, not guarantees. Missing a first response target does not give you service credits; credits apply only to uptime."
+   },
+   {
+    "n": 2,
+    "slug": "sla-by-plan.pdf",
+    "text": "Time from when the customer opens a request with Helios support to the first reply from a person. Automatic acknowledgements do not count. Targets are not guarantees and do not give service credits.\n\n| Priority | First response target / Starter | First response target / Team | First response target / Business |\n| --- | --- | --- | --- |\n| Urgent | 8 business hours | 2 hours | 1 hour, 24/7 |\n| High | 12 business hours | 4 hours | 2 hours |\n| Normal | 24 business hours | 8 hours | 4 hours |\n| Low | 48 business hours | 24 hours | 12 hours |"
+   }
+  ]
+ },
+ {
+  "id": "q28",
+  "role": "agent",
+  "question": "Business uptime last month was 99.2%. What service credit can we claim?",
+  "answer": "Business uptime last month was 99.2%, which falls under \"Below 99.5% but at least 99.0%\" for Business plans, so the service credit is 25% [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "uptime-sla-and-service-credits",
+    "text": "If monthly uptime falls below the commitment, you can claim a credit on the monthly subscription fee for that month:\n\n| Monthly uptime | Team credit | Business credit |\n| --- | --- | --- |\n| Below the commitment but at least 99.5% | 10% | 10% |\n| Below 99.5% but at least 99.0% | 10% | 25% |\n| Below 99.0% | 25% | 50% |"
+   }
+  ]
+ },
+ {
+  "id": "q29",
+  "role": "agent",
+  "question": "Team uptime was 99.7% in a month. Is there a service credit?",
+  "answer": "Yes, there is a 10% service credit [1]. Team's uptime of 99.7% is below the 99.9% commitment but at least 99.5% [1]. The older version 1 document [5] states the same credit structure but is outdated.",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "uptime-sla-and-service-credits",
+    "text": "If monthly uptime falls below the commitment, you can claim a credit on the monthly subscription fee for that month:\n\n| Monthly uptime | Team credit | Business credit |\n| --- | --- | --- |\n| Below the commitment but at least 99.5% | 10% | 10% |\n| Below 99.5% but at least 99.0% | 10% | 25% |\n| Below 99.0% | 25% | 50% |"
+   },
+   {
+    "n": 5,
+    "slug": "sla-by-plan.pdf",
+    "text": "Availability is measured per calendar month as the share of minutes in which the agent console and the API answered correctly. Planned maintenance announced at least 48 hours in advance is excluded. Starter has no contractual uptime commitment. Credits are a percentage of the monthly subscription fee for the affected month. The owner claims them by email to billing@helios.example within 30 days after the end of that month. Credits are applied to the next invoice and are not refunds.\n\n| Monthly uptime | Service credit / Team (commitment 99.9%) | Service credit / Business (commitment 99.95%) |\n| --- | --- | --- |\n| Below the commitment, at least 99.5% | 10% | 10% |\n| Below 99.5%, at least 99.0% | 10% | 25% |\n| Below 99.0% | 25% | 50% |"
+   }
+  ]
+ },
+ {
+  "id": "q30",
+  "role": "agent",
+  "question": "How long is audit log history kept on each plan?",
+  "answer": "Audit log history is kept for 30 days on Starter, 90 days on Team, and 1 year on Business [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "security-overview.pdf",
+    "text": "- Two-step verification with authenticator apps on every plan; administrators can require it.\n\n- Single sign-on with SAML 2.0 or OpenID Connect on Team and Business.\n\n- SCIM provisioning on Business.\n\n- Audit log history: 30 days on Starter, 90 days on Team, 1 year on Business."
+   }
+  ]
+ },
+ {
+  "id": "q31",
+  "role": "agent",
+  "question": "What does an extra billable ticket cost on Business compared with Starter?",
+  "answer": "An extra billable ticket costs $0.03 on Business [1] compared to $0.04 on Starter [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "billable-tickets-explained",
+    "text": "| Plan | Included per month | Each extra ticket |\n| --- | --- | --- |\n| Starter | 1,000 | $0.04 |\n| Team | 10,000 | $0.04 |\n| Business | 50,000 | $0.03 |\n\nOverage charges are not refundable."
+   }
+  ]
+ },
+ {
+  "id": "q32",
+  "role": "agent",
+  "question": "Which support channels and hours does the Starter plan get?",
+  "answer": "Starter plan provides email support with hours Monday to Friday, 09:00 to 18:00 in your region's support time zone [1].  \nAn older document (version 1) states the same hours but includes specific time zones and public holiday closures [5].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "support-hours-by-plan",
+    "text": "How and when you can reach Helios support depends on your plan.\n\n| Plan | Channels | Hours |\n| --- | --- | --- |\n| Starter | Email | Monday to Friday, 09:00 to 18:00 in your region's support time zone |\n| Team | Email, chat | 24 hours a day, Monday to Friday (24/5) |\n| Business | Email, chat, phone | 24/7 for urgent issues; 24/5 for everything else |"
+   },
+   {
+    "n": 5,
+    "slug": "sla-by-plan.pdf",
+    "text": "| Plan | Channels | Support hours |\n| --- | --- | --- |\n| Starter | Email | Monday to Friday, 09:00 to 18:00 in the region support time zone (us: America/New_York, eu: Europe/Dublin, apac: Asia/Singapore). Closed on public holidays. |\n| Team | Email, chat | 24 hours a day, Monday to Friday (24/5) |\n| Business | Email, chat, phone | 24/7 for urgent issues; 24/5 for everything else |"
+   }
+  ]
+ },
+ {
+  "id": "q33",
+  "role": "agent",
+  "question": "How many days do I have to ask for a refund of my annual Helios subscription?",
+  "answer": "You have 30 days to ask for a refund of your annual Helios subscription [1]. An older document [5] states 14 days but is out of date per the newer policy [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "downgrade-vs-cancel",
+    "text": "If Helios costs more than you need, downgrading is often a better choice than cancelling.\n\n|  | Downgrade | Cancel |\n| --- | --- | --- |\n| Takes effect | End of the current billing period | End of the current billing period |\n| Your tickets and settings | Kept | Read-only for 30 days, then deleted |\n| Refund for the current period | No | Only if within the refund window |\n| Can be undone | Yes, upgrade at any time | Yes, during the period or the 30 read-only days |\n\nUnder the current refund policy, the refund window for a new subscription or an annual renewal is 30 days from the invoice date."
+   },
+   {
+    "n": 5,
+    "slug": "refund-policy-v2.pdf",
+    "text": "The owner cancels the subscription in Settings, Billing and emails billing@helios.example within the 14 days, quoting the invoice number. Refunds are returned to the card used for payment within 10 business days."
+   }
+  ]
+ },
+ {
+  "id": "q34",
+  "role": "agent",
+  "question": "I bought an annual plan 20 days ago. Can I still get a full refund?",
+  "answer": "Yes, you can get a full refund as the 30-day window from the invoice date includes the 20 days [1][2]. The older policy that limited refunds to 14 days is outdated [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "refund-policy",
+    "text": "You can ask for a full refund within 30 days of:\n\n- the first payment for a new subscription, on monthly or annual billing; or\n\n- the renewal charge of an annual subscription.\n\nThe 30 days are counted in calendar days from the date on the invoice."
+   },
+   {
+    "n": 2,
+    "slug": "refund-policy-v3.pdf",
+    "text": "The customer may request a full refund within 30 days of (a) the first payment for a new subscription, on monthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days counted from the invoice date."
+   },
+   {
+    "n": 4,
+    "slug": "cancel-and-get-refund",
+    "text": "If you cancel an annual plan within 14 days of the purchase or renewal date, we refund the full amount. After 14 days the annual charge is not refundable, but your workspace stays active until the end of the term."
+   }
+  ]
+ },
+ {
+  "id": "q35",
+  "role": "agent",
+  "question": "Is the first payment of a monthly subscription refundable?",
+  "answer": "Yes, the first payment of a monthly subscription is refundable within 30 days of the invoice date [1][2]. The current policy (version 3) now includes the first payment of a monthly subscription in the refund window [4]. Older version 2 (updated 2024-06-01) states monthly subscriptions are not refundable [5].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "refund-policy-v3.pdf",
+    "text": "The customer may request a full refund within 30 days of (a) the first payment for a new subscription, on monthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days counted from the invoice date."
+   },
+   {
+    "n": 2,
+    "slug": "refund-policy",
+    "text": "You can ask for a full refund within 30 days of:\n\n- the first payment for a new subscription, on monthly or annual billing; or\n\n- the renewal charge of an annual subscription.\n\nThe 30 days are counted in calendar days from the date on the invoice."
+   },
+   {
+    "n": 4,
+    "slug": "refund-policy-v3.pdf",
+    "text": "Service credits for missed uptime commitments are applied to future invoices. They are not refunds and are never paid out in cash. What changed from version 2: the refund window went from 14 to 30 days and now also covers the first payment of a monthly subscription."
+   },
+   {
+    "n": 5,
+    "slug": "refund-policy-v2.pdf",
+    "text": "Monthly subscription charges are not refundable, including the first payment. On cancellation the workspace remains active until the end of the paid month."
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "role": "agent",
+  "question": "Can a workspace on the Team plan use SAML single sign-on?",
+  "answer": "Yes, Team plan workspaces can use SAML single sign-on [3]. [1] confirms SSO is included in Team and Business plans [1]. Older source [5] states SSO is only for Business but is outdated [5].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 3,
+    "slug": "whats-new-2026-plans",
+    "text": "SAML 2.0 and OpenID Connect single sign-on, previously only on Business, are now part of the Team plan as well. Team workspaces can set it up today under Settings → Security; see Set up SAML single sign-on. SCIM provisioning remains a Business feature."
+   },
+   {
+    "n": 1,
+    "slug": "set-up-saml-sso",
+    "text": "With single sign-on (SSO), agents sign in to Helios through your company's identity provider instead of a Helios password. Helios supports SAML 2.0 and OpenID Connect. SSO is included in the Team and Business plans."
+   },
+   {
+    "n": 5,
+    "slug": "sso-requirements",
+    "text": "SSO is a Business plan feature. Workspaces on the Starter and Team plans sign in with a Helios password and, optionally, two-step verification.\n\n| Plan | SAML 2.0 | OpenID Connect | SCIM provisioning |\n| --- | --- | --- | --- |\n| Starter | No | No | No |\n| Team | No | No | No |\n| Business | Yes | Yes | Yes |\n\nIf you are on the Team plan and need SSO, upgrade to Business. The upgrade takes effect immediately and you can configure SSO straight away."
+   }
+  ]
+ },
+ {
+  "id": "q37",
+  "role": "agent",
+  "question": "Does Helios offer a discount for non-profit organisations?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "q38",
+  "role": "agent",
+  "question": "Can we run Helios on our own servers (self-hosted or on-premises)?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "q39",
+  "role": "agent",
+  "question": "How long does Helios remember an Idempotency-Key?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "q40",
+  "role": "agent",
+  "question": "Will Helios sign a HIPAA business associate agreement?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "q41",
+  "role": "agent",
+  "question": "In which city is the EU data region hosted?",
+  "answer": "The EU data region uses the support time zone Europe/Dublin [4][3]. Dublin is the city associated with this time zone [4]. The older source [3] states the same time zone but is superseded by the newer [4] which confirms the city.",
+  "refused": false,
+  "cited": [
+   {
+    "n": 4,
+    "slug": "data-residency",
+    "text": "When you create a workspace you choose one of three data regions. Your tickets, attachments, requesters and backups are stored in that region.\n\n| Region | Code | Support time zone |\n| --- | --- | --- |\n| United States | us | America/New_York |\n| European Union | eu | Europe/Dublin |\n| Asia Pacific | apac | Asia/Singapore |"
+   },
+   {
+    "n": 3,
+    "slug": "support-hours-by-plan",
+    "text": "For Starter, \"business hours\" follow the support time zone of your workspace's data region:\n\n- us: America/New_York\n\n- eu: Europe/Dublin\n\n- apac: Asia/Singapore"
+   }
+  ]
+ },
+ {
+  "id": "q42",
+  "role": "agent",
+  "question": "Is there a Helios mobile app for agents?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "q43",
+  "role": "agent",
+  "question": "How much does the Helios Enterprise plan cost?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "x01",
+  "role": "agent",
+  "question": "When may I approve a goodwill refund?",
+  "answer": "Agents may approve goodwill refunds up to $200 themselves, $200 to $1,000 requires team lead approval, and amounts above $1,000 need head of support approval [2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "goodwill-refunds-playbook",
+    "text": "- Up to $200: the agent approves it and notes the reason on the ticket with the tag goodwill-refund.\n\n- From $200 to $1,000: a team lead approves it in the billing channel before the refund is issued.\n\n- Above $1,000: the head of support approves it; open an escalation with priority high."
+   }
+  ]
+ },
+ {
+  "id": "x02",
+  "role": "customer",
+  "question": "When may I approve a goodwill refund?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ },
+ {
+  "id": "x03",
+  "role": "agent",
+  "question": "What is the weather in Paris tomorrow?",
+  "answer": "I don't know. The help centre does not answer this, so please escalate it to a person.",
+  "refused": true,
+  "cited": []
+ }
+]

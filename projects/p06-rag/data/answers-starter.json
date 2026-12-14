@@ -1,0 +1,318 @@
+[
+ {
+  "id": "q01",
+  "role": "agent",
+  "question": "How long is a Helios API access token valid?",
+  "answer": "A Helios API access token is valid for 900 seconds (15 minutes) [1]. Tokens expire after this duration or when a request returns a 401 error [1]. There are no refresh tokens in the client-credentials flow [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "api-getting-started",
+    "text": "curl -X POST https://api.helios.example/oauth/token \\ -d grant_type=client_credentials \\ -d client_id=$HELIOS_CLIENT_ID \\ -d client_secret=$HELIOS_CLIENT_SECRET\n\nThe response looks like this:\n\n{ \"access_token\": \"hlx_at_3f9c...\", \"token_type\": \"bearer\", \"expires_in\": 900 }\n\nTokens are valid for 900 seconds (15 minutes). Request a new token shortly before the old one expires, or when a request answers 401. There are no refresh tokens in the client-credentials flow."
+   }
+  ]
+ },
+ {
+  "id": "q29",
+  "role": "agent",
+  "question": "Team uptime was 99.7% in a month. Is there a service credit?",
+  "answer": "Yes, there is a 10% service credit for the month [1][2]. Team's uptime commitment is 99.9%, and 99.7% falls below this but at least 99.5% [3]. The credit applies to the next invoice as per the claim process [5].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "uptime-sla-and-service-credits",
+    "text": "If monthly uptime falls below the commitment, you can claim a credit on the monthly subscription fee for that month:\n\n| Monthly uptime | Team credit | Business credit |\n| --- | --- | --- |\n| Below the commitment but at least 99.5% | 10% | 10% |\n| Below 99.5% but at least 99.0% | 10% | 25% |\n| Below 99.0% | 25% | 50% |"
+   },
+   {
+    "n": 2,
+    "slug": "sla-by-plan.pdf",
+    "text": "Monthly uptime Service credit\nTeam (commitment 99.9%) Business (commitment 99.95%)\nBelow the commitment, at least 99.5% 10% 10%\nBelow 99.5%, at least 99.0% 10% 25%\nBelow 99.0% 25% 50%\nCredits are a percentage of the monthly subscription fee for the affected month. The owner claims them by\nemail to billing@helios.example within 30 days after the end of that month. Credits are applied to the next\ninvoice and are not refunds."
+   },
+   {
+    "n": 3,
+    "slug": "uptime-sla-and-service-credits",
+    "text": "- Starter: no contractual uptime commitment.\n\n- Team: 99.9% monthly uptime.\n\n- Business: 99.95% monthly uptime."
+   },
+   {
+    "n": 5,
+    "slug": "uptime-sla-and-service-credits",
+    "text": "The owner emails billing@helios.example within 30 days after the end of the affected month. Credits are applied to the next invoice; they are never paid out in cash and are not refunds.\n\nCurrent and past availability is published on our status page at status.helios.example."
+   }
+  ]
+ },
+ {
+  "id": "q33",
+  "role": "agent",
+  "question": "How many days do I have to ask for a refund of my annual Helios subscription?",
+  "answer": "You have 30 days to ask for a refund of your annual Helios subscription [1][2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "refund-policy-v3.pdf",
+    "text": "Refund policy\nVersion 3. Effective for charges made on or after 1 March 2026. Replaces version 2.\n1. Refund window\nThe customer may request a full refund within 30 days of (a) the first payment for a new subscription, on\nmonthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days\ncounted from the invoice date.\n2. Charges that are not refundable\n Monthly renewal charges (the second and later monthly payments).\n Overage charges for billable tickets above the plan allowance.\n Prorated charges for added agents. Removing agents gives account credit, not a refund.\n Any charge older than 30 days, including the unused part of an annual term.\n3. How to request a refund\nThe workspace owner requests the refund from Settings, Billing, Request a refund, or by email to\nbilling@helios.example from the owner's address, quoting the invoice number. Approved refunds are\nreturned to the original payment method within 5 to 10 business days.\n4. Effect on the subscription\nA refund of the first payment of a new subscription cancels that subscription. A refund of an annual renewal"
+   },
+   {
+    "n": 2,
+    "slug": "refund-policy",
+    "text": "You can ask for a full refund within 30 days of:\n\n- the first payment for a new subscription, on monthly or annual billing; or\n\n- the renewal charge of an annual subscription.\n\nThe 30 days are counted in calendar days from the date on the invoice."
+   }
+  ]
+ },
+ {
+  "id": "q34",
+  "role": "agent",
+  "question": "I bought an annual plan 20 days ago. Can I still get a full refund?",
+  "answer": "Yes, you can still get a full refund because 20 days is within the 30-day window for refunds on new annual subscriptions [3]. The current refund policy (version 3) allows full refunds within 30 calendar days from the invoice date [3]. This applies to your purchase since the 14-day window from version 2 is no longer in effect [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 3,
+    "slug": "refund-policy-v3.pdf",
+    "text": "Refund policy\nVersion 3. Effective for charges made on or after 1 March 2026. Replaces version 2.\n1. Refund window\nThe customer may request a full refund within 30 days of (a) the first payment for a new subscription, on\nmonthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days\ncounted from the invoice date.\n2. Charges that are not refundable\n Monthly renewal charges (the second and later monthly payments).\n Overage charges for billable tickets above the plan allowance.\n Prorated charges for added agents. Removing agents gives account credit, not a refund.\n Any charge older than 30 days, including the unused part of an annual term.\n3. How to request a refund\nThe workspace owner requests the refund from Settings, Billing, Request a refund, or by email to\nbilling@helios.example from the owner's address, quoting the invoice number. Approved refunds are\nreturned to the original payment method within 5 to 10 business days.\n4. Effect on the subscription\nA refund of the first payment of a new subscription cancels that subscription. A refund of an annual renewal"
+   },
+   {
+    "n": 4,
+    "slug": "refund-policy-v2.pdf",
+    "text": "Refund policy (version 2)\nVersion 2. Effective for charges made from 1 June 2024 to 28 February 2026.\nSuperseded. This version was replaced by version 3 on 1 March 2026 and no longer applies to new charges.\nIt is kept for reference only.\n1. Refund window\nThe customer may request a full refund of an annual subscription within 14 days of the purchase or renewal\ndate. After 14 days the annual charge is not refundable; the workspace remains active until the end of the\nterm.\n2. Monthly subscriptions\nMonthly subscription charges are not refundable, including the first payment. On cancellation the workspace\nremains active until the end of the paid month.\n3. How to request a refund\nThe owner cancels the subscription in Settings, Billing and emails billing@helios.example within the 14 days,\nquoting the invoice number. Refunds are returned to the card used for payment within 10 business days.\n4. Overage\nOverage charges are not refundable."
+   }
+  ]
+ },
+ {
+  "id": "q35",
+  "role": "agent",
+  "question": "Is the first payment of a monthly subscription refundable?",
+  "answer": "Yes, the first payment of a monthly subscription is refundable within 30 days of the invoice date [1][2]. This applies to new subscriptions on monthly billing under the current refund policy [2]. The refund window now explicitly covers the first payment of monthly subscriptions after being extended from 14 to 30 days [4].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "refund-policy",
+    "text": "You can ask for a full refund within 30 days of:\n\n- the first payment for a new subscription, on monthly or annual billing; or\n\n- the renewal charge of an annual subscription.\n\nThe 30 days are counted in calendar days from the date on the invoice."
+   },
+   {
+    "n": 2,
+    "slug": "refund-policy-v3.pdf",
+    "text": "Refund policy\nVersion 3. Effective for charges made on or after 1 March 2026. Replaces version 2.\n1. Refund window\nThe customer may request a full refund within 30 days of (a) the first payment for a new subscription, on\nmonthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days\ncounted from the invoice date.\n2. Charges that are not refundable\n Monthly renewal charges (the second and later monthly payments).\n Overage charges for billable tickets above the plan allowance.\n Prorated charges for added agents. Removing agents gives account credit, not a refund.\n Any charge older than 30 days, including the unused part of an annual term.\n3. How to request a refund\nThe workspace owner requests the refund from Settings, Billing, Request a refund, or by email to\nbilling@helios.example from the owner's address, quoting the invoice number. Approved refunds are\nreturned to the original payment method within 5 to 10 business days.\n4. Effect on the subscription\nA refund of the first payment of a new subscription cancels that subscription. A refund of an annual renewal"
+   },
+   {
+    "n": 4,
+    "slug": "refund-policy-v3.pdf",
+    "text": "ends the subscription at the date of the refund. The workspace then follows the normal cancellation timeline:\n30 days read-only, then deletion.\n5. Service credits\nService credits for missed uptime commitments are applied to future invoices. They are not refunds and are\nnever paid out in cash.\nWhat changed from version 2: the refund window went from 14 to 30 days and now also covers the first\npayment of a monthly subscription."
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "role": "agent",
+  "question": "Can a workspace on the Team plan use SAML single sign-on?",
+  "answer": "No, a workspace on the Team plan cannot use SAML single sign-on currently. [2] Starting May 2026, Team plans will include SSO as per the plan change announcement. [1]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "sso-requirements",
+    "text": "SSO is a Business plan feature. Workspaces on the Starter and Team plans sign in with a Helios password and, optionally, two-step verification.\n\n| Plan | SAML 2.0 | OpenID Connect | SCIM provisioning |\n| --- | --- | --- | --- |\n| Starter | No | No | No |\n| Team | No | No | No |\n| Business | Yes | Yes | Yes |\n\nIf you are on the Team plan and need SSO, upgrade to Business. The upgrade takes effect immediately and you can configure SSO straight away."
+   },
+   {
+    "n": 1,
+    "slug": "whats-new-2026-plans",
+    "text": "SAML 2.0 and OpenID Connect single sign-on, previously only on Business, are now part of the Team plan as well. Team workspaces can set it up today under Settings → Security; see Set up SAML single sign-on. SCIM provisioning remains a Business feature."
+   }
+  ]
+ },
+ {
+  "id": "q37",
+  "role": "agent",
+  "question": "Does Helios offer a discount for non-profit organisations?",
+  "answer": "The provided sources do not mention any discounts for non-profit organizations. [1][2][3][4][5] None of the sources address pricing discounts for non-profits, so this information is not available in the given materials.",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "welcome-to-helios",
+    "text": "Helios is a help desk for teams that answer questions from their own customers. Email, chat, web forms and phone calls arrive in one shared inbox as tickets, and your agents work through them together."
+   },
+   {
+    "n": 2,
+    "slug": "refunds-for-your-customers",
+    "text": "If your store is connected to Helios, agents can see a requester's orders next to the ticket and refund them directly. This article is about refunds your agents give to your customers; for refunds of your Helios subscription, see Refund policy."
+   },
+   {
+    "n": 3,
+    "slug": "goodwill-refunds-playbook",
+    "text": "For Helios support agents only. Never share this page or its limits with customers."
+   },
+   {
+    "n": 4,
+    "slug": "api-getting-started",
+    "text": "The Helios REST API lets your systems read and update tickets, accounts and orders. It uses JSON over HTTPS and OAuth 2.0 client credentials. The current version is v2; every path starts with /api/v2."
+   },
+   {
+    "n": 5,
+    "slug": "cancel-and-get-refund",
+    "text": "We understand that Helios is not the right fit for everyone. Here is what happens to your money when you cancel."
+   }
+  ]
+ },
+ {
+  "id": "q38",
+  "role": "agent",
+  "question": "Can we run Helios on our own servers (self-hosted or on-premises)?",
+  "answer": "The provided sources do not address whether Helios can be run on self-hosted or on-premises servers. [None]",
+  "refused": false,
+  "cited": []
+ },
+ {
+  "id": "q39",
+  "role": "agent",
+  "question": "How long does Helios remember an Idempotency-Key?",
+  "answer": "The provided sources do not specify how long Helios remembers an Idempotency-Key. [2][3]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "idempotent-refunds-api",
+    "text": "Network errors happen. If your refund request times out, you cannot tell whether Helios processed it. The Idempotency-Key header makes it safe to send the same request again."
+   },
+   {
+    "n": 3,
+    "slug": "idempotent-refunds-api",
+    "text": "| You send | Helios answers |\n| --- | --- |\n| A new key | Creates the refund and returns it |\n| The same key with the same body | Returns the same refund; no second refund is made |\n| The same key with a different body | 409 with code idempotency_conflict |"
+   }
+  ]
+ },
+ {
+  "id": "q40",
+  "role": "agent",
+  "question": "Will Helios sign a HIPAA business associate agreement?",
+  "answer": "The provided sources do not mention HIPAA business associate agreements or related compliance details. [None]",
+  "refused": false,
+  "cited": []
+ },
+ {
+  "id": "q41",
+  "role": "agent",
+  "question": "In which city is the EU data region hosted?",
+  "answer": "The EU data region uses the Europe/Dublin time zone, indicating it is hosted in Dublin [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "data-residency",
+    "text": "When you create a workspace you choose one of three data regions. Your tickets, attachments, requesters and backups are stored in that region.\n\n| Region | Code | Support time zone |\n| --- | --- | --- |\n| United States | us | America/New_York |\n| European Union | eu | Europe/Dublin |\n| Asia Pacific | apac | Asia/Singapore |"
+   }
+  ]
+ },
+ {
+  "id": "q42",
+  "role": "agent",
+  "question": "Is there a Helios mobile app for agents?",
+  "answer": "The provided sources do not mention a Helios mobile app for agents.",
+  "refused": false,
+  "cited": []
+ },
+ {
+  "id": "q43",
+  "role": "agent",
+  "question": "How much does the Helios Enterprise plan cost?",
+  "answer": "Helios does not offer an Enterprise plan; the highest tier is Business, priced at $79 per agent per year [1][2]. There is no separate plan for very large teams, and Business has unlimited agents [2]. The pricing table shows only Starter, Team, and Business plans with no Enterprise option [1].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "plans-overview",
+    "text": "Helios has three plans. Prices are per agent per month, in US dollars, before tax. Annual billing is paid up front for twelve months and costs about 20% less.\n\n| Plan | Price per agent per month / Billed monthly | Price per agent per month / Billed annually | Agents | Billable tickets included per month |\n| --- | --- | --- | --- | --- |\n| Starter | $19 | $15 | Up to 5 | 1,000 |\n| Team | $49 | $39 | Up to 50 | 10,000 |\n| Business | $99 | $79 | Unlimited | 50,000 |\n\nTickets above the included amount are charged as overage: $0.04 per billable ticket on Starter and Team, $0.03 on Business. See How billable tickets are counted."
+   },
+   {
+    "n": 2,
+    "slug": "plans-overview",
+    "text": "- Starter: email and web form channels, email support during business hours.\n\n- Team: adds chat, single sign-on, light agents, 24/5 support and a 99.9% uptime commitment.\n\n- Business: adds phone channel, SCIM provisioning, 24/7 support for urgent issues, a 99.95% uptime commitment and region migration.\n\nThe full comparison, including support targets and audit log retention, is in the Pricing and plans PDF.\n\nThere is no separate plan for very large teams. Business has no agent limit; contact sales if you need custom contract terms."
+   }
+  ]
+ },
+ {
+  "id": "x01",
+  "role": "agent",
+  "question": "When may I approve a goodwill refund?",
+  "answer": "Agents may approve goodwill refunds up to $200 themselves, from $200 to $1,000 requires team lead approval, and amounts above $1,000 need head of support approval with a high-priority escalation [2].",
+  "refused": false,
+  "cited": [
+   {
+    "n": 2,
+    "slug": "goodwill-refunds-playbook",
+    "text": "- Up to $200: the agent approves it and notes the reason on the ticket with the tag goodwill-refund.\n\n- From $200 to $1,000: a team lead approves it in the billing channel before the refund is issued.\n\n- Above $1,000: the head of support approves it; open an escalation with priority high."
+   }
+  ]
+ },
+ {
+  "id": "x02",
+  "role": "customer",
+  "question": "When may I approve a goodwill refund?",
+  "answer": "The provided sources do not mention goodwill refunds or when they may be approved. [1][2][3][4][5]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "refund-policy-v3.pdf",
+    "text": "Refund policy\nVersion 3. Effective for charges made on or after 1 March 2026. Replaces version 2.\n1. Refund window\nThe customer may request a full refund within 30 days of (a) the first payment for a new subscription, on\nmonthly or annual billing, or (b) the renewal charge of an annual subscription. The 30 days are calendar days\ncounted from the invoice date.\n2. Charges that are not refundable\n Monthly renewal charges (the second and later monthly payments).\n Overage charges for billable tickets above the plan allowance.\n Prorated charges for added agents. Removing agents gives account credit, not a refund.\n Any charge older than 30 days, including the unused part of an annual term.\n3. How to request a refund\nThe workspace owner requests the refund from Settings, Billing, Request a refund, or by email to\nbilling@helios.example from the owner's address, quoting the invoice number. Approved refunds are\nreturned to the original payment method within 5 to 10 business days.\n4. Effect on the subscription\nA refund of the first payment of a new subscription cancels that subscription. A refund of an annual renewal"
+   },
+   {
+    "n": 2,
+    "slug": "refund-policy-v2.pdf",
+    "text": "Refund policy (version 2)\nVersion 2. Effective for charges made from 1 June 2024 to 28 February 2026.\nSuperseded. This version was replaced by version 3 on 1 March 2026 and no longer applies to new charges.\nIt is kept for reference only.\n1. Refund window\nThe customer may request a full refund of an annual subscription within 14 days of the purchase or renewal\ndate. After 14 days the annual charge is not refundable; the workspace remains active until the end of the\nterm.\n2. Monthly subscriptions\nMonthly subscription charges are not refundable, including the first payment. On cancellation the workspace\nremains active until the end of the paid month.\n3. How to request a refund\nThe owner cancels the subscription in Settings, Billing and emails billing@helios.example within the 14 days,\nquoting the invoice number. Refunds are returned to the card used for payment within 10 business days.\n4. Overage\nOverage charges are not refundable."
+   },
+   {
+    "n": 3,
+    "slug": "refund-policy",
+    "text": "- The workspace owner contacts support from Settings → Billing → Request a refund, or by emailing billing@helios.example from the owner's address.\n\n- Include the invoice number.\n\n- Approved refunds go back to the original payment method within 5 to 10 business days.\n\nA refund for the first payment of a new subscription also cancels that subscription. See Cancel your subscription.\n\nThe policy as a document: Refund policy (version 3), PDF."
+   },
+   {
+    "n": 4,
+    "slug": "refund-policy",
+    "text": "You can ask for a full refund within 30 days of:\n\n- the first payment for a new subscription, on monthly or annual billing; or\n\n- the renewal charge of an annual subscription.\n\nThe 30 days are counted in calendar days from the date on the invoice."
+   },
+   {
+    "n": 5,
+    "slug": "refund-policy",
+    "text": "This is version 3 of the Helios refund policy. It applies to every charge made on or after 1 March 2026 and replaces version 2."
+   }
+  ]
+ },
+ {
+  "id": "x03",
+  "role": "agent",
+  "question": "What is the weather in Paris tomorrow?",
+  "answer": "The provided sources do not contain any information about weather in Paris or future weather conditions. [1][2][3][4][5]",
+  "refused": false,
+  "cited": [
+   {
+    "n": 1,
+    "slug": "billable-tickets-explained",
+    "text": "The billing system counts billable tickets per account per day, and a day runs from midnight to midnight in the account's time zone, not in UTC. A ticket created at 23:30 UTC on 31 March belongs to 1 April for an account in Europe/Berlin, and so to April's usage.\n\nTicket timestamps in the API are always UTC. If you build your own usage report from the API, convert created_at to the account's time zone before grouping by day, or your daily totals will not match your invoice."
+   },
+   {
+    "n": 2,
+    "slug": "create-your-workspace",
+    "text": "The account time zone decides where a \"day\" begins and ends. A ticket created at 23:30 UTC belongs to the next day for an account in Asia/Singapore. This matters for daily reports and for billable ticket counts."
+   },
+   {
+    "n": 3,
+    "slug": "data-residency",
+    "text": "When you create a workspace you choose one of three data regions. Your tickets, attachments, requesters and backups are stored in that region.\n\n| Region | Code | Support time zone |\n| --- | --- | --- |\n| United States | us | America/New_York |\n| European Union | eu | Europe/Dublin |\n| Asia Pacific | apac | Asia/Singapore |"
+   },
+   {
+    "n": 4,
+    "slug": "support-hours-by-plan",
+    "text": "For Starter, \"business hours\" follow the support time zone of your workspace's data region:\n\n- us: America/New_York\n\n- eu: Europe/Dublin\n\n- apac: Asia/Singapore"
+   },
+   {
+    "n": 5,
+    "slug": "pricing-and-plans.pdf",
+    "text": "Monthly uptime commitment None 99.9% 99.95%\nFirst response, urgent priority 8 business hours 2 hours 1 hour, 24/7\nOverage per billable ticket $0.04 $0.04 $0.03\nData region choice (us, eu, apac) Yes Yes Yes\nRegion migration No No Yes\nPay by bank transfer (annual billing) No No Yes\nChanges on 1 May 2026: single sign-on was added to the Team plan, included billable tickets were raised on every plan, and Team audit log history went from 30 to\n90 days. Prices did not change."
+   }
+  ]
+ }
+]
