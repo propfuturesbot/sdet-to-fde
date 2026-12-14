@@ -75,8 +75,12 @@ answers:
 | `testkit/eval_runner/` | how accurate is the model on a golden set, what does it cost, and does any personal data leak? | project 5 |
 | `testkit/rag_eval/` | is the right passage retrieved, and is the answer grounded in it? | project 6 |
 | `testkit/agent_sim/` | does the agent take the right actions, in the right order, and never the forbidden ones? | project 7 |
+| `testkit/deploy_check/` | is the deployment up, no wider in access than it needs, talking only to allowed hosts, and free of secrets? | project 8 |
+| `testkit/ops_check/` | did quality drop since the last release, would an alert fire, and does the load test hold its thresholds? | project 9 |
 
-Add the later tools from Parts 8 to 11 as you build them.
+The handoff tool in `projects/p10-handoff/` and your capstone in `capstone/` belong in the portfolio too:
+the first shows you can turn results into a decision for people who do not read code, the second that you
+can run an engagement without step-by-step help.
 
 In the interview, pick one tool and show one test that caught something real. Three good examples:
 
