@@ -1,0 +1,11 @@
+id,name,email,phone,updated_at
+c1,Ana Ruiz,ana.ruiz@example.com,+1 (555) 010-0001,2026-10-01T09:00:00Z
+c2,Ana Ruiz, ANA.RUIZ@example.com ,,2026-11-01T09:00:00Z
+c3,Ben Osei,ben@example.org,555-010-0002,2026-09-01T09:00:00Z
+c4,B. Osei,bosei@example.net,(555) 010 0002,2026-10-15T09:00:00Z
+c5,Cleo Park,cleo@example.com,555-010-0003,2026-08-01T09:00:00Z
+c6,Cleo P.,cleo.park@example.net,555-010-0004,2026-08-05T09:00:00Z
+c7,Cleo Park,cleo@example.com,5550100004,2026-11-20T09:00:00Z
+c8,Dev Rao,dev@example.com,,2026-07-01T09:00:00Z
+c9,Eve Lund,,010-0005,2026-06-01T09:00:00Z
+c10,Eve Lund,eve@example.com,,2026-06-02T09:00:00Z
